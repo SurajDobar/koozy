@@ -20,6 +20,8 @@ interface Props {
   showHeader?: boolean;
   showFooter?: boolean;
   showFooterCta?: boolean;
+  headerBlurOrder?: number;
+  footerBlurOrder?: number;
 }
 
 const {
@@ -38,6 +40,8 @@ const {
   showHeader = true,
   showFooter = true,
   showFooterCta = true,
+  headerBlurOrder,
+  footerBlurOrder,
 } = Astro.props;
 ---
 
@@ -91,12 +95,12 @@ const {
   </head>
   <body class="bg-[#f7f5ef] text-[#191817] min-h-screen flex flex-col justify-between selection:bg-[#c9bfff] selection:text-[#191817]">
     
-    {showHeader && <Header />}
+    {showHeader && <Header blurOrder={headerBlurOrder} />}
     
     <main class="flex-1">
       <slot />
     </main>
-    {showFooter && <Footer showCta={showFooterCta} />}
+    {showFooter && <Footer showCta={showFooterCta} blurOrder={footerBlurOrder} />}
     <!-- Koozy Interactive Sound Engine -->
     <script>
       import '../utils/sfx.js';

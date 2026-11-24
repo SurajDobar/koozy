@@ -118,31 +118,37 @@ const faqSchema = {
   noindex={false}
   schema={schema}
   showFooterCta={true}
+  headerBlurOrder={0}
+  footerBlurOrder={15}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-16">
     <!-- Hero Section (EXACT Hero Preserved) -->
     <section class="flex flex-col items-center justify-center text-center relative py-8 md:py-16">
-      <div class="hidden md:block absolute left-4 top-4 font-hand text-2xl text-[#77736c] -rotate-6 select-none">
-        learning doesn't have to be boring ✦
+      <div class="hidden md:block absolute left-4 top-4 blur-in-item" style="--blur-order: 1;">
+        <div class="font-hand text-2xl text-[#77736c] -rotate-6 select-none">
+          learning doesn't have to be boring ✦
+        </div>
       </div>
-      <div class="hidden md:block absolute right-4 bottom-4 font-hand text-2xl text-[#77736c] rotate-6 select-none">
-        ready? <span class="text-[#6c4de8]">→</span>
+      <div class="hidden md:block absolute right-4 bottom-4 blur-in-item" style="--blur-order: 1;">
+        <div class="font-hand text-2xl text-[#77736c] rotate-6 select-none">
+          ready? <span class="text-[#6c4de8]">→</span>
+        </div>
       </div>
 
-      <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-4 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff]">
+      <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-4 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff] blur-in-item" style="--blur-order: 1;">
         Live Multiplayer Quizzes ✦ Free & Fast
       </div>
 
-      <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-[#191817] max-w-4xl leading-[0.95] my-4">
+      <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-[#191817] max-w-4xl leading-[0.95] my-4 blur-in-item" style="--blur-order: 2;">
         Make learning fun with an <span class="font-hand text-[#6c4de8] font-normal">online multiplayer quiz.</span>
       </h1>
 
-      <p class="text-[#77736c] text-base md:text-xl max-w-2xl mx-auto mt-2 mb-10 leading-relaxed font-medium">
+      <p class="text-[#77736c] text-base md:text-xl max-w-2xl mx-auto mt-2 mb-10 leading-relaxed font-medium blur-in-item" style="--blur-order: 3;">
         Create a quiz. Share the 5-letter PIN. Everyone plays from their own screen on a live countdown timer — no app install needed.
       </p>
 
       <!-- Primary Action CTAs -->
-      <div class="flex flex-wrap gap-4 justify-center items-center">
+      <div class="flex flex-wrap gap-4 justify-center items-center blur-in-item" style="--blur-order: 4;">
         <a
           href="/host/quizzes/"
           class="kz-btn-primary px-8 py-3.5 rounded-xl font-bold text-base flex items-center gap-2"
@@ -190,7 +196,7 @@ const faqSchema = {
       </div>
 
       <!-- Quick Trust Indicators -->
-      <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs font-bold text-[#77736c]">
+      <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs font-bold text-[#77736c] blur-in-item" style="--blur-order: 5;">
         <div class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-[#00cc05]"></span>
           <span>No App Download</span>
@@ -207,49 +213,54 @@ const faqSchema = {
 
       <!-- Tilted & Titled YouTube Video Card (Calibrated height & placement to barely clear the text) -->
       <div
-        class="mt-8 lg:mt-0 lg:absolute lg:right-0 xl:right-2 lg:bottom-10 xl:bottom-10 z-20 w-full max-w-xs sm:max-w-sm lg:w-[260px] xl:w-[285px] transition-all duration-300 ease-out group hover:scale-[1.02] rotate-1.5 sm:rotate-2 hover:rotate-0"
+        class="mt-8 lg:mt-0 lg:absolute lg:right-0 xl:right-2 lg:bottom-10 xl:bottom-10 z-20 w-full max-w-xs sm:max-w-sm lg:w-[260px] xl:w-[285px] blur-in-item"
+        style="--blur-order: 6;"
       >
         <div
-          class="kz-card-tactile bg-white p-2 sm:p-2.5 border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-2xl text-left"
+          class="transition-all duration-300 ease-out group hover:scale-[1.02] rotate-1.5 sm:rotate-2 hover:rotate-0"
         >
-          <!-- Window Header / Title Bar -->
-          <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#d8d3ca]">
-            <div class="flex items-center gap-1 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-[#ff5f56] border border-[#191817]"></span>
-              <span class="w-2 h-2 rounded-full bg-[#ffbd2e] border border-[#191817]"></span>
-              <span class="w-2 h-2 rounded-full bg-[#27c93f] border border-[#191817]"></span>
-              <span class="ml-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#191817] truncate">
-                Koozy is liveee ✦
+          <div
+            class="kz-card-tactile bg-white p-2 sm:p-2.5 border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-2xl text-left"
+          >
+            <!-- Window Header / Title Bar -->
+            <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#d8d3ca]">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-[#ff5f56] border border-[#191817]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#ffbd2e] border border-[#191817]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#27c93f] border border-[#191817]"></span>
+                <span class="ml-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#191817] truncate">
+                  Koozy is liveee ✦
+                </span>
+              </div>
+              <span
+                class="shrink-0 text-[9px] font-mono font-bold uppercase tracking-wider text-[#6c4de8] bg-[#eeeafd] px-1.5 py-0.5 rounded-full border border-[#c9bfff]"
+              >
+                Demo
               </span>
             </div>
-            <span
-              class="shrink-0 text-[9px] font-mono font-bold uppercase tracking-wider text-[#6c4de8] bg-[#eeeafd] px-1.5 py-0.5 rounded-full border border-[#c9bfff]"
-            >
-              Demo
-            </span>
-          </div>
 
-          <!-- Video Player Container -->
-          <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#191817] bg-[#191817]">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/y8F1BwhzwfQ?rel=0"
-              title="Koozy is liveee"
-              class="w-full h-full block"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
+            <!-- Video Player Container -->
+            <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#191817] bg-[#191817]">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/y8F1BwhzwfQ?rel=0"
+                title="Koozy is liveee"
+                class="w-full h-full block"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
 
-          <!-- Footer Caption / Subtle Playful Note -->
-          <div class="mt-1.5 pt-0.5 flex items-center justify-between text-[10px] font-hand text-[#77736c] select-none">
-            <span class="flex items-center gap-1">
-              <span class="text-[#ff0000]">▶</span> Watch in action
-            </span>
-            <span class="text-[#6c4de8] font-bold group-hover:translate-x-0.5 transition-transform">
-              see it live ✦
-            </span>
+            <!-- Footer Caption / Subtle Playful Note -->
+            <div class="mt-1.5 pt-0.5 flex items-center justify-between text-[10px] font-hand text-[#77736c] select-none">
+              <span class="flex items-center gap-1">
+                <span class="text-[#ff0000]">▶</span> Watch in action
+              </span>
+              <span class="text-[#6c4de8] font-bold group-hover:translate-x-0.5 transition-transform">
+                see it live ✦
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -257,7 +268,8 @@ const faqSchema = {
       <!-- Subtle Scroll Cue -->
       <a
         href="#how-koozy-works"
-        class="mt-10 inline-flex flex-col items-center text-xs font-bold text-[#77736c] hover:text-[#6c4de8] transition-colors group cursor-pointer"
+        class="mt-10 inline-flex flex-col items-center text-xs font-bold text-[#77736c] hover:text-[#6c4de8] transition-colors group cursor-pointer blur-in-item"
+        style="--blur-order: 7;"
         aria-label="Scroll to see how Koozy works"
       >
         <span class="font-hand text-base group-hover:translate-y-0.5 transition-transform">
@@ -267,13 +279,159 @@ const faqSchema = {
     </section>
 
     <!-- SECTION 2: See how Koozy works — Interactive Visual Walkthrough -->
-    <HowKoozyWorksSection client:visible />
+    <div class="blur-in-item" style="--blur-order: 8;">
+      <HowKoozyWorksSection client:visible />
+    </div>
 
     <!-- SECTION 3: Horizontal Scroll-Driven Feature Showcase (Cards A, B, C) -->
-    <FeatureShowcaseSection client:visible />
+    <div class="blur-in-item" style="--blur-order: 9;">
+      <FeatureShowcaseSection client:visible />
+    </div>
 
     <!-- SECTION 4: Compact "Why Koozy?" (1-2s scan rule) -->
-    <section class="py-14 md:py-18 border-t border-[#d8d3ca]">
+    <section class="py-14 md:py-18 border-t border-[#d8d3ca] blur-in-item" style="--blur-order: 10;">
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <h2 class="text-3xl sm:text-4xl font-black text-[#191817] tracking-tight">
+          Why Koozy?
+        </h2>
+        <p class="text-base text-[#77736c] font-medium mt-1">
+          A live multiplayer quiz platform built for screens. Real-time quizzes made for humans.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1: DEVICE-NATIVE -->
+        <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-[#e6f9ff] text-[#05cdff] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
+              01
+            </div>
+            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#05cdff] mb-0.5">
+              DEVICE-NATIVE
+            </div>
+            <h3 class="text-xl font-black text-[#191817] mb-1">
+              No Projector Needed
+            </h3>
+            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+              Questions & choices right on player screens. No TV or shared display needed.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: LIVE & SYNCHRONIZED -->
+        <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-[#eeeafd] text-[#6c4de8] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
+              02
+            </div>
+            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#6c4de8] mb-0.5">
+              SYNCHRONIZED
+            </div>
+            <h3 class="text-xl font-black text-[#191817] mb-1">
+              Live Countdown Timer
+            </h3>
+            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+              Everyone plays at the same second with live WebSockets. Pure excitement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: EASY TO JOIN -->
+        <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-[#e6ffe6] text-[#00cc05] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
+              03
+            </div>
+            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#08660a] mb-0.5">
+              ZERO INSTALL
+            </div>
+            <h3 class="text-xl font-black text-[#191817] mb-1">
+              5-Letter Game PIN
+            </h3>
+            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+              Join in under 3 seconds. No app store downloads, no accounts, no fuss.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BUILT FOR MORE THAN CLASSROOMS (Interactive Audience Showcase) -->
+    <div class="blur-in-item" style="--blur-order: 11;">
+      <AudienceSection client:visible />
+    </div>
+
+    <!-- SECTION 6: CONTACT US / FEEDBACK (3-5% larger on large screens) -->
+    <section class="py-12 md:py-16 border-t border-[#d8d3ca] blur-in-item" style="--blur-order: 12;">
+      <div class="kz-card-tactile bg-white p-8 sm:p-11 border-2 border-[#191817] shadow-[5px_5px_0_#191817] rounded-3xl max-w-3xl mx-auto text-center">
+        <span class="font-hand text-base sm:text-lg lg:text-[19px] font-bold text-[#6c4de8] block mb-1.5">
+          say hello ✦
+        </span>
+        <h3 class="text-3xl sm:text-4xl lg:text-[38px] font-black text-[#191817] tracking-tight mb-3">
+          Got feedback? Talk to the team.
+        </h3>
+        <p class="text-sm sm:text-base lg:text-[17px] text-[#77736c] font-medium max-w-lg mx-auto mb-6 leading-relaxed">
+          Found a bug? Got a feature idea? Want to tell us how your first quiz went?<br class="hidden sm:inline" />
+          <strong class="text-[#191817] font-bold">We actually read everything.</strong>
+        </p>
+
+        <a
+          href="/contact/"
+          class="kz-btn-primary px-7 py-3 rounded-xl font-bold text-sm sm:text-base lg:text-[17px] inline-flex items-center gap-2 shadow-[3px_3px_0_#191817]"
+        >
+          <span>Contact us</span>
+          <span>&rarr;</span>
+        </a>
+
+        <p class="mt-5 text-xs sm:text-sm lg:text-[14.5px] font-hand text-[#77736c] max-w-md mx-auto">
+          Replies may take 6–7 business days. Our entire team is currently one developer. 😭
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FREQUENTLY ASKED QUESTIONS (Second-last section) -->
+    <section class="py-14 md:py-20 border-t border-[#d8d3ca] blur-in-item" style="--blur-order: 13;">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="font-hand text-2xl text-[#6c4de8] -rotate-2 select-none mb-1">
+          got questions? ✦
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#191817] tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-base text-[#77736c] font-medium mt-2">
+          Everything you need to know about playing and hosting online multiplayer quizzes on Koozy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+        {faqItems.map((item) => (
+          <div class="kz-card-tactile p-6 sm:p-7 bg-white flex flex-col justify-start">
+            <h3 class="font-black text-lg sm:text-xl text-[#191817] mb-2 leading-snug">
+              {item.question}
+            </h3>
+            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+              {item.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-8">
+        <a
+          href="/faq/"
+          class="text-xs sm:text-sm font-bold text-[#6c4de8] hover:underline inline-flex items-center gap-1.5"
+        >
+          <span>View all frequently asked questions</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <!-- FAQPage JSON-LD Structured Data for Search Engines -->
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+    </section>
+
+    <!-- SECTION 8: THE MODERN ONLINE MULTIPLAYER QUIZ (Final section - SEO Editorial Guide) -->
+    <section class="py-14 md:py-20 border-t border-[#d8d3ca] blur-in-item" style="--blur-order: 14;">
       <div class="text-center max-w-xl mx-auto mb-8">
         <h2 class="text-3xl sm:text-4xl font-black text-[#191817] tracking-tight">
           Why Koozy?

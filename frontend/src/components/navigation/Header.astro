@@ -1,8 +1,20 @@
 ---
 import UserProfileBadge from '../UserProfileBadge.jsx';
+
+interface Props {
+  blurOrder?: number;
+}
+
+const { blurOrder } = Astro.props;
 ---
 
-<header class="border-b border-[#d8d3ca] bg-[#f7f5ef]/90 backdrop-blur-xs sticky top-0 z-40">
+<header
+  class:list={[
+    "border-b border-[#d8d3ca] bg-[#f7f5ef]/90 backdrop-blur-xs sticky top-0 z-40",
+    blurOrder !== undefined && "blur-in-item"
+  ]}
+  style={blurOrder !== undefined ? `--blur-order: ${blurOrder};` : undefined}
+>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 sm:gap-4">
     <!-- Brand Logo -->
     <a

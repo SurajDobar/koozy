@@ -38,6 +38,46 @@ body {
 }
 
 /* Koozy Tactile Design Utilities */
+/* ==========================================================================
+   Staggered Blur-In Entrance Animation
+   Fades in elements from opacity: 0, filter: blur(20px), and translateY(20px)
+   to crisp with sequential CSS delay using --blur-order.
+   ========================================================================== */
+@keyframes blurInEntrance {
+  0% {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.blur-in-item,
+.blur-in,
+[data-blur-in],
+[style*="--blur-order"] {
+  --blur-delay-step: 75ms;
+  animation: blurInEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--blur-order, 0) * var(--blur-delay-step, 75ms));
+  will-change: opacity, filter, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-in-item,
+  .blur-in,
+  [data-blur-in],
+  [style*="--blur-order"] {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
 .kz-btn-primary {
   background-color: var(--kz-purple);
   color: white;

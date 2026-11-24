@@ -3,12 +3,19 @@ import GoogleAd from '../ads/GoogleAd.astro';
 
 interface Props {
   showCta?: boolean;
+  blurOrder?: number;
 }
 
-const { showCta = true } = Astro.props;
+const { showCta = true, blurOrder } = Astro.props;
 ---
 
-<footer class="mt-20 border-t-2 border-[#191817] bg-[#fffdf7]">
+<footer
+  class:list={[
+    "mt-20 border-t-2 border-[#191817] bg-[#fffdf7]",
+    blurOrder !== undefined && "blur-in-item"
+  ]}
+  style={blurOrder !== undefined ? `--blur-order: ${blurOrder};` : undefined}
+>
   {showCta && (
     <div class="max-w-5xl mx-auto px-4 sm:px-6 -translate-y-10">
       <div class="kz-card-tactile p-6 sm:p-8 bg-white text-[#191817] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
