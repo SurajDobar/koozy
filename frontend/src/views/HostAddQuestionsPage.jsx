@@ -183,7 +183,7 @@ export default function HostAddQuestionsPage({ quizId, initialQuiz = null }) {
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
       {/* Top Navbar */}
-      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca] mb-8">
+      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca] mb-8 blur-in-item" style={{ '--blur-order': 0 }}>
         <a href="/" className="font-hand text-4xl text-[#191817] hover:text-[#6c4de8] transition-colors -rotate-2 select-none">
           Koozy
         </a>
@@ -200,7 +200,7 @@ export default function HostAddQuestionsPage({ quizId, initialQuiz = null }) {
       </nav>
 
       {/* Header Info */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 blur-in-item" style={{ '--blur-order': 1 }}>
         <div>
           <div className="font-hand text-2xl text-[#6c4de8] -rotate-1 select-none">
             authoring questions ✦
@@ -225,7 +225,7 @@ export default function HostAddQuestionsPage({ quizId, initialQuiz = null }) {
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 blur-in-item" style={{ '--blur-order': 2 }}>
         {/* Left Form: Add / Edit Question */}
         <div className="lg:col-span-7">
           <div

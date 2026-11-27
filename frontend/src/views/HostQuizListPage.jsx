@@ -125,7 +125,7 @@ export default function HostQuizListPage({ initialQuizzes = [] }) {
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
       {/* Top Navbar */}
-      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca]">
+      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca] blur-in-item" style={{ '--blur-order': 0 }}>
         <a href="/" className="font-hand text-4xl text-[#191817] hover:text-[#6c4de8] transition-colors -rotate-2 select-none">
           Koozy
         </a>
@@ -141,7 +141,7 @@ export default function HostQuizListPage({ initialQuizzes = [] }) {
       </nav>
 
       {/* Dashboard Topline */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 my-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 my-8 blur-in-item" style={{ '--blur-order': 1 }}>
         <div>
           {user?.is_authenticated ? (
             <div className="inline-flex items-center gap-3 bg-white border-2 border-[#191817] shadow-[3px_3px_0px_#191817] rounded-2xl px-3.5 py-2 mb-3">
@@ -214,6 +214,7 @@ export default function HostQuizListPage({ initialQuizzes = [] }) {
       </div>
 
       {/* Quizzes Grid */}
+      <div className="blur-in-item" style={{ '--blur-order': 2 }}>
       {loading ? (
         <div className="py-20 text-center text-[#77736c] font-bold">
           Loading your quizzes...
@@ -333,6 +334,7 @@ export default function HostQuizListPage({ initialQuizzes = [] }) {
           })}
         </div>
       )}
+      </div>
 
       {/* JSON Import Modal */}
       {showImportModal && (

@@ -9,9 +9,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   ogDescription="Read the Koozy Privacy Policy. Understand how we protect your personal data, manage Google OAuth sessions, respect guest privacy, and secure live games."
   ogImage="/og-image.png"
   noindex={false}
+  footerBlurOrder={3}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-16">
-    <div class="mb-12">
+    <div class="mb-12 blur-in-item" style="--blur-order: 1;">
       <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff]">
         Legal & Privacy
       </div>
@@ -23,7 +24,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </p>
     </div>
 
-    <div class="kz-card-tactile p-6 sm:p-10 bg-white space-y-8 text-xs sm:text-sm text-[#77736c] leading-relaxed">
+    <div class="kz-card-tactile p-6 sm:p-10 bg-white space-y-8 text-xs sm:text-sm text-[#77736c] leading-relaxed blur-in-item" style="--blur-order: 2;">
       <!-- Section 1 -->
       <section>
         <h2 class="text-lg sm:text-xl font-black text-[#191817] mb-3">

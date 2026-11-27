@@ -27,22 +27,23 @@ const schema = {
   ogImage="/og-image.png"
   noindex={false}
   schema={schema}
+  footerBlurOrder={6}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-16">
     <div class="text-center max-w-2xl mx-auto mb-16">
-      <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff]">
+      <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff] blur-in-item" style="--blur-order: 1;">
         Our Mission
       </div>
-      <h1 class="text-4xl sm:text-5xl font-black text-[#191817] tracking-tight leading-tight mb-4">
+      <h1 class="text-4xl sm:text-5xl font-black text-[#191817] tracking-tight leading-tight mb-4 blur-in-item" style="--blur-order: 2;">
         Making Learning <span class="font-hand text-[#6c4de8] font-normal">Fun & Social.</span>
       </h1>
-      <p class="text-base text-[#77736c] leading-relaxed">
+      <p class="text-base text-[#77736c] leading-relaxed blur-in-item" style="--blur-order: 3;">
         Live quizzes are one of the best ways to learn, retain knowledge, and bring groups together.
       </p>
     </div>
 
     <!-- The Problem We Saw -->
-    <section class="kz-card-tactile p-6 sm:p-8 bg-white mb-12">
+    <section class="kz-card-tactile p-6 sm:p-8 bg-white mb-12 blur-in-item" style="--blur-order: 4;">
       <div class="font-hand text-2xl text-[#6c4de8] -rotate-2 select-none mb-1">
         why we started ✦
       </div>
@@ -63,7 +64,7 @@ const schema = {
     </section>
 
     <!-- The Three Pillars -->
-    <section class="mb-16">
+    <section class="mb-16 blur-in-item" style="--blur-order: 5;">
       <h2 class="text-2xl font-black text-[#191817] mb-8 text-center">
         The Principles Behind Koozy
       </h2>
@@ -102,7 +103,7 @@ const schema = {
     </section>
 
     <!-- Architecture & Technology -->
-    <section class="kz-card-tactile p-6 sm:p-8 bg-white mb-12">
+    <section class="kz-card-tactile p-6 sm:p-8 bg-white mb-12 blur-in-item" style="--blur-order: 6;">
       <h2 class="text-2xl font-black text-[#191817] mb-4">
         Modern Real-Time Architecture
       </h2>

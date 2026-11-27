@@ -101,24 +101,25 @@ const faqSchema = {
   ogType="website"
   noindex={false}
   schema={schema}
+  footerBlurOrder={14}
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16">
     <!-- Hero Section -->
     <section class="text-center max-w-3xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-2 text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-4 py-1.5 rounded-full border border-[#c9bfff]">
+      <div class="inline-flex items-center gap-2 text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-4 py-1.5 rounded-full border border-[#c9bfff] blur-in-item" style="--blur-order: 1;">
         <span>✦</span>
         <span>Free AI Quiz Generator</span>
         <span>✦</span>
         <span>Google Gemini Powered</span>
       </div>
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-[#191817] tracking-tight leading-tight mb-4">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-[#191817] tracking-tight leading-tight mb-4 blur-in-item" style="--blur-order: 2;">
         AI Quiz Generator: <span class="font-hand text-[#6c4de8] font-normal">Make Live Quizzes in Seconds</span>
       </h1>
-      <p class="text-base sm:text-lg text-[#77736c] leading-relaxed mb-8 max-w-2xl mx-auto">
+      <p class="text-base sm:text-lg text-[#77736c] leading-relaxed mb-8 max-w-2xl mx-auto blur-in-item" style="--blur-order: 3;">
         Stop spending hours drafting multiple-choice questions, researching trivia facts, and brainstorming tricky distractors. Koozy is a lightning-fast <strong class="text-[#191817] font-bold">AI quiz generator</strong> that transforms any topic prompt into balanced, classroom-ready quizzes in seconds—ready to host as an <a href="/" class="text-[#6c4de8] font-bold underline hover:text-[#191817] transition-colors">online multiplayer quiz</a> on player screens.
       </p>
 
-      <div class="flex flex-wrap gap-4 justify-center items-center">
+      <div class="flex flex-wrap gap-4 justify-center items-center blur-in-item" style="--blur-order: 4;">
         <a
           href="/host/quizzes/create/"
           class="kz-btn-primary px-8 py-3.5 rounded-xl font-bold text-base flex items-center gap-2"
@@ -138,7 +139,7 @@ const faqSchema = {
       </div>
 
       <!-- Trust Badges -->
-      <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs font-bold text-[#77736c]">
+      <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs font-bold text-[#77736c] blur-in-item" style="--blur-order: 5;">
         <div class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-[#00cc05]"></span>
           <span>100% Free Daily Quotas</span>
@@ -155,10 +156,12 @@ const faqSchema = {
     </section>
 
     <!-- A/B/C/D Feature Showcase (Core Creator Features) -->
-    <AIFeatureShowcase client:visible />
+    <div class="blur-in-item" style="--blur-order: 6;">
+      <AIFeatureShowcase client:visible />
+    </div>
 
     <!-- How the AI Generator Operates (3 Steps) -->
-    <section class="mb-16">
+    <section class="mb-16 blur-in-item" style="--blur-order: 7;">
       <div class="text-center mb-10">
         <div class="font-hand text-2xl text-[#6c4de8] -rotate-2 select-none mb-1">
           instant creation ✦
@@ -226,7 +229,7 @@ const faqSchema = {
     </section>
 
     <!-- In-Depth Tool Overview: The Smarter AI Quiz Generator -->
-    <section class="mb-16 kz-card-tactile p-8 sm:p-10 bg-white border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-3xl">
+    <section class="mb-16 kz-card-tactile p-8 sm:p-10 bg-white border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-3xl blur-in-item" style="--blur-order: 8;">
       <div class="max-w-3xl mx-auto">
         <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-2 font-mono">
           ✦ Smarter Question Creation
@@ -249,7 +252,7 @@ const faqSchema = {
     </section>
 
     <!-- Use Cases: Teachers & Students -->
-    <section class="mb-16">
+    <section class="mb-16 blur-in-item" style="--blur-order: 9;">
       <div class="text-center mb-10">
         <div class="font-hand text-2xl text-[#6c4de8] -rotate-2 select-none mb-1">
           built for your workflow ✦
@@ -310,7 +313,7 @@ const faqSchema = {
     </section>
 
     <!-- Why Koozy is the Best Free AI Quiz Generator -->
-    <section class="mb-16 kz-card-tactile p-8 sm:p-10 bg-[#fffdf7] border-2 border-[#191817] rounded-3xl">
+    <section class="mb-16 kz-card-tactile p-8 sm:p-10 bg-[#fffdf7] border-2 border-[#191817] rounded-3xl blur-in-item" style="--blur-order: 10;">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#00cc05] mb-2 font-mono">
           ✦ Zero Paywalls ✦
@@ -375,7 +378,7 @@ const faqSchema = {
     </section>
 
     <!-- Sample Prompt Ideas -->
-    <section class="mb-16">
+    <section class="mb-16 blur-in-item" style="--blur-order: 11;">
       <div class="text-center mb-6">
         <h2 class="text-2xl font-black text-[#191817]">Popular Quiz Prompt Ideas</h2>
         <p class="text-xs sm:text-sm text-[#77736c] mt-1">Try copying one of these into Koozy's AI creator:</p>
@@ -398,7 +401,7 @@ const faqSchema = {
     </section>
 
     <!-- Frequently Asked Questions (FAQ) Section -->
-    <section class="mb-16">
+    <section class="mb-16 blur-in-item" style="--blur-order: 12;">
       <div class="text-center mb-8">
         <div class="font-hand text-2xl text-[#6c4de8] -rotate-2 select-none mb-1">
           got questions? ✦
@@ -439,7 +442,7 @@ const faqSchema = {
     </section>
 
     <!-- Bottom CTA Section -->
-    <section class="text-center py-12 border-t border-[#d8d3ca]">
+    <section class="text-center py-12 border-t border-[#d8d3ca] blur-in-item" style="--blur-order: 13;">
       <div class="max-w-xl mx-auto">
         <h2 class="text-3xl font-black text-[#191817] tracking-tight mb-3">
           Ready to generate your first quiz?

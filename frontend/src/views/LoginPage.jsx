@@ -34,7 +34,7 @@ export default function LoginPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-8 min-h-[90vh] flex flex-col justify-between">
       {/* Top Navbar */}
-      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca]">
+      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca] blur-in-item" style={{ '--blur-order': 0 }}>
         <a href="/" className="font-hand text-4xl text-[#191817] hover:text-[#6c4de8] transition-colors -rotate-2 select-none">
           Koozy
         </a>
@@ -48,11 +48,11 @@ export default function LoginPage() {
       </nav>
 
       <div className="my-auto flex flex-col items-center justify-center text-center p-4">
-        <div className="inline-block font-hand text-3xl text-[#6c4de8] -rotate-2 mb-2 select-none">
+        <div className="inline-block font-hand text-3xl text-[#6c4de8] -rotate-2 mb-2 select-none blur-in-item" style={{ '--blur-order': 1 }}>
           host workspace ✦
         </div>
 
-        <div className="kz-card p-8 md:p-10 max-w-md w-full bg-[#fffdf7] border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-3xl">
+        <div className="kz-card p-8 md:p-10 max-w-md w-full bg-[#fffdf7] border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-3xl blur-in-item" style={{ '--blur-order': 2 }}>
           <div className="w-12 h-12 rounded-2xl bg-[#eeeafd] text-[#6c4de8] border-2 border-[#191817] flex items-center justify-center shadow-[3px_3px_0_#191817] mx-auto mb-4">
             <LogIn size={24} />
           </div>

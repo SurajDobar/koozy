@@ -7,13 +7,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="The requested page could not be found."
   noindex={true}
   showFooterCta={false}
+  footerBlurOrder={3}
 >
   <div class="max-w-4xl mx-auto px-6 py-16 flex flex-col items-center justify-center text-center">
-    <div class="inline-block font-hand text-3xl text-[#6c4de8] -rotate-2 mb-2 select-none">
+    <div class="inline-block font-hand text-3xl text-[#6c4de8] -rotate-2 mb-2 select-none blur-in-item" style="--blur-order: 1;">
       lost in the chaos? ✦
     </div>
 
-    <div class="kz-card p-8 md:p-10 max-w-md w-full bg-[#fffdf7] border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-3xl my-6">
+    <div class="kz-card p-8 md:p-10 max-w-md w-full bg-[#fffdf7] border-2 border-[#191817] shadow-[4px_4px_0_#191817] rounded-3xl my-6 blur-in-item" style="--blur-order: 2;">
       <h1 class="text-6xl font-black text-[#191817] mb-2 tracking-tight">
         404
       </h1>

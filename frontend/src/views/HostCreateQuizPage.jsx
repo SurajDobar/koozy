@@ -52,7 +52,7 @@ export default function HostCreateQuizPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-8">
       {/* Top Navbar */}
-      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca] mb-8">
+      <nav className="flex justify-between items-center pb-6 border-b border-[#d8d3ca] mb-8 blur-in-item" style={{ '--blur-order': 0 }}>
         <a href="/" className="font-hand text-4xl text-[#191817] hover:text-[#6c4de8] transition-colors -rotate-2 select-none">
           Koozy
         </a>
@@ -69,7 +69,7 @@ export default function HostCreateQuizPage() {
       </nav>
 
       <div className="max-w-2xl mx-auto">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 blur-in-item" style={{ '--blur-order': 1 }}>
           <div>
             <div className="font-hand text-2xl text-[#6c4de8] -rotate-1 mb-1 select-none">
               step 1 of 2 ✦
@@ -92,7 +92,7 @@ export default function HostCreateQuizPage() {
           </button>
         </div>
 
-        <div className="kz-card p-8 md:p-10 bg-[#fffdf7]">
+        <div className="kz-card p-8 md:p-10 bg-[#fffdf7] blur-in-item" style={{ '--blur-order': 2 }}>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="create-quiz-title-input" className="block text-xs font-bold uppercase tracking-wider text-[#191817] mb-1.5">

@@ -101,23 +101,24 @@ const schema = {
   ogImage="/og-image.png"
   noindex={false}
   schema={schema}
+  footerBlurOrder={6}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-16">
     <!-- Header -->
     <div class="text-center max-w-2xl mx-auto mb-16">
-      <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff]">
+      <div class="inline-block text-xs uppercase font-extrabold tracking-widest text-[#6c4de8] mb-3 bg-[#eeeafd] px-3.5 py-1.5 rounded-full border border-[#c9bfff] blur-in-item" style="--blur-order: 1;">
         Help & FAQs
       </div>
-      <h1 class="text-4xl sm:text-5xl font-black text-[#191817] tracking-tight leading-tight mb-4">
+      <h1 class="text-4xl sm:text-5xl font-black text-[#191817] tracking-tight leading-tight mb-4 blur-in-item" style="--blur-order: 2;">
         Frequently Asked <span class="font-hand text-[#6c4de8] font-normal">Questions.</span>
       </h1>
-      <p class="text-base text-[#77736c] leading-relaxed">
+      <p class="text-base text-[#77736c] leading-relaxed blur-in-item" style="--blur-order: 3;">
         Everything you need to know about joining live rooms, hosting multiplayer quizzes, and generating questions with AI.
       </p>
     </div>
 
     <!-- FAQ Categories -->
-    <div class="space-y-12">
+    <div class="space-y-12 blur-in-item" style="--blur-order: 4;">
       {faqs.map(category => (
         <section>
           <h2 class="text-xl sm:text-2xl font-black text-[#191817] mb-6 pb-2 border-b-2 border-[#191817] flex items-center gap-2">
@@ -151,7 +152,7 @@ const schema = {
     </div>
 
     <!-- Still have questions? -->
-    <div class="mt-16 text-center p-8 bg-[#fffdf7] border-2 border-[#191817] rounded-3xl shadow-[4px_4px_0_#191817]">
+    <div class="mt-16 text-center p-8 bg-[#fffdf7] border-2 border-[#191817] rounded-3xl shadow-[4px_4px_0_#191817] blur-in-item" style="--blur-order: 5;">
       <h3 class="text-xl font-black text-[#191817] mb-2">Still have questions?</h3>
       <p class="text-xs sm:text-sm text-[#77736c] mb-6">
         Have feedback, suggestions, or want to report a bug? We would love to hear from you.
