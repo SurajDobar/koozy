@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = 'Koozy is a free online multiplayer quiz platform. Create custom quizzes or generate questions with AI, share a 5-letter PIN, and play live with friends on any screen.',
+  description = 'Free online multiplayer quiz platform. Create quizzes or generate with AI, share a 5-letter PIN, and play live with friends.',
   noindex = false,
   ogType = 'website',
   ogImage = '/og-image.png',
@@ -36,12 +36,12 @@ const fullTitle = title
   ? title.includes('Koozy')
     ? title
     : `${title} — Koozy`
-  : 'Online Multiplayer Quiz — Play Free Live Trivia Games | Koozy';
+  : 'Online Multiplayer Quiz — Free Live Trivia Games | Koozy';
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 const socialTitle = ogTitle || fullTitle;
 const socialDescription = ogDescription || description;
-const resolvedImageWidth = ogImageWidth?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '1024');
-const resolvedImageHeight = ogImageHeight?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '705');
+const resolvedImageWidth = ogImageWidth?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '1200');
+const resolvedImageHeight = ogImageHeight?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '630');
 const resolvedImageAlt = ogImageAlt || socialTitle;
 ---
 
@@ -85,6 +85,7 @@ const resolvedImageAlt = ogImageAlt || socialTitle;
 
 <!-- Twitter / X Cards -->
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@koozylive" />
 <meta name="twitter:url" content={canonicalUrl} />
 <meta name="twitter:title" content={socialTitle} />
 <meta name="twitter:description" content={socialDescription} />
