@@ -58,6 +58,39 @@ const schema = {
         'Real-time WebSocket lobby and live host dashboard',
         'Automated scoring and leaderboard'
       ]
+    },
+    {
+      '@type': 'HowTo',
+      '@id': `${siteUrl}/#howto`,
+      'name': 'How to Create and Host an Online Multiplayer Quiz on Koozy',
+      'description': 'Step-by-step guide to creating a custom or AI-generated multiplayer quiz, sharing a 5-letter PIN, and running a synchronized live trivia game on Koozy.',
+      'totalTime': 'PT3M',
+      'step': [
+        {
+          '@type': 'HowToStep',
+          'position': 1,
+          'name': 'Create or AI-Generate a Quiz',
+          'text': 'Sign in with Google on your host dashboard and write custom multiple-choice questions or generate a complete quiz in seconds with Google Gemini AI.'
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 2,
+          'name': 'Start a Live Session and Share the 5-Letter PIN',
+          'text': 'Click Start Live Session to open a real-time WebSocket waiting lobby and share the unique 5-letter Game PIN with players.'
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 3,
+          'name': 'Players Join Instantly Without an App',
+          'text': 'Participants open koozy.live/join/ in any browser, enter the 5-letter PIN and a nickname, and join the live room without downloading an app or creating an account.'
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 4,
+          'name': 'Play Live and View Automated Leaderboards',
+          'text': 'Questions and four choices render directly on every player screen on a synchronized countdown timer, followed by instant scorecards and a live podium.'
+        }
+      ]
     }
   ]
 };
@@ -121,16 +154,16 @@ const faqSchema = {
   headerBlurOrder={0}
   footerBlurOrder={15}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-0 md:py-3">
     <!-- Hero Section (EXACT Hero Preserved) -->
-    <section class="flex flex-col items-center justify-center text-center relative py-8 md:py-16">
+    <section class="flex flex-col items-center justify-center text-center relative py-4 md:py-16">
       <div class="hidden md:block absolute left-4 top-4 blur-in-item" style="--blur-order: 1;">
-        <div class="font-hand text-2xl text-[#77736c] -rotate-6 select-none">
+        <div class="font-hand text-2xl text-[#6c6861] -rotate-6 select-none">
           learning doesn't have to be boring ✦
         </div>
       </div>
       <div class="hidden md:block absolute right-4 bottom-4 blur-in-item" style="--blur-order: 1;">
-        <div class="font-hand text-2xl text-[#77736c] rotate-6 select-none">
+        <div class="font-hand text-2xl text-[#6c6861] rotate-6 select-none">
           ready? <span class="text-[#6c4de8]">→</span>
         </div>
       </div>
@@ -143,7 +176,7 @@ const faqSchema = {
         Make learning fun with an <span class="font-hand text-[#6c4de8] font-normal">online multiplayer quiz.</span>
       </h1>
 
-      <p class="text-[#77736c] text-base md:text-xl max-w-2xl mx-auto mt-2 mb-10 leading-relaxed font-medium blur-in-item" style="--blur-order: 3;">
+      <p class="text-[#6c6861] text-base md:text-xl max-w-2xl mx-auto mt-2 mb-10 leading-relaxed font-medium blur-in-item" style="--blur-order: 3;">
         Create a quiz. Share the 5-letter PIN. Everyone plays from their own screen on a live countdown timer — no app install needed.
       </p>
 
@@ -196,7 +229,7 @@ const faqSchema = {
       </div>
 
       <!-- Quick Trust Indicators -->
-      <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs font-bold text-[#77736c] blur-in-item" style="--blur-order: 5;">
+      <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs font-bold text-[#6c6861] blur-in-item" style="--blur-order: 5;">
         <div class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-[#00cc05]"></span>
           <span>No App Download</span>
@@ -239,21 +272,36 @@ const faqSchema = {
               </span>
             </div>
 
-            <!-- Video Player Container -->
-            <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#191817] bg-[#191817]">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/y8F1BwhzwfQ?rel=0"
-                title="Koozy is liveee"
-                class="w-full h-full block"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
+            <!-- Video Player Container (Lite YouTube Facade for fast LCP/TBT) -->
+            <div
+              id="koozy-hero-video"
+              class="relative w-full aspect-video rounded-lg overflow-hidden border border-[#191817] bg-[#191817]"
+            >
+              <button
+                type="button"
+                aria-label="Play Koozy demo video"
+                class="group/play relative w-full h-full block cursor-pointer p-0 border-0 bg-transparent"
+                onclick="var c=this.parentElement;if(!c)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/y8F1BwhzwfQ?rel=0&autoplay=1';f.title='Koozy is liveee';f.className='w-full h-full block';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;c.innerHTML='';c.appendChild(f);"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/y8F1BwhzwfQ/mqdefault.jpg"
+                  alt="Koozy is liveee demo video thumbnail"
+                  width="320"
+                  height="180"
+                  decoding="async"
+                  class="w-full h-full object-cover block"
+                />
+                <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover/play:bg-black/25 transition-colors">
+                  <svg viewBox="0 0 68 48" width="54" height="38" aria-hidden="true" class="drop-shadow-md group-hover/play:scale-110 transition-transform">
+                    <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000" />
+                    <path d="M45 24 27 14v20" fill="#ffffff" />
+                  </svg>
+                </span>
+              </button>
             </div>
 
             <!-- Footer Caption / Subtle Playful Note -->
-            <div class="mt-1.5 pt-0.5 flex items-center justify-between text-[10px] font-hand text-[#77736c] select-none">
+            <div class="mt-1.5 pt-0.5 flex items-center justify-between text-[10px] font-hand text-[#6c6861] select-none">
               <span class="flex items-center gap-1">
                 <span class="text-[#ff0000]">▶</span> Watch in action
               </span>
@@ -268,9 +316,8 @@ const faqSchema = {
       <!-- Subtle Scroll Cue -->
       <a
         href="#how-koozy-works"
-        class="mt-10 inline-flex flex-col items-center text-xs font-bold text-[#77736c] hover:text-[#6c4de8] transition-colors group cursor-pointer blur-in-item"
+        class="mt-10 inline-flex flex-col items-center text-xs font-bold text-[#6c6861] hover:text-[#6c4de8] transition-colors group cursor-pointer blur-in-item"
         style="--blur-order: 7;"
-        aria-label="Scroll to see how Koozy works"
       >
         <span class="font-hand text-base group-hover:translate-y-0.5 transition-transform">
           see how it works ↓
@@ -294,7 +341,7 @@ const faqSchema = {
         <h2 class="text-3xl sm:text-4xl font-black text-[#191817] tracking-tight">
           Why Koozy?
         </h2>
-        <p class="text-base text-[#77736c] font-medium mt-1">
+        <p class="text-base text-[#6c6861] font-medium mt-1">
           A live multiplayer quiz platform built for screens. Real-time quizzes made for humans.
         </p>
       </div>
@@ -303,16 +350,16 @@ const faqSchema = {
         <!-- Card 1: DEVICE-NATIVE -->
         <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
           <div>
-            <div class="w-10 h-10 rounded-xl bg-[#e6f9ff] text-[#05cdff] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
+            <div class="w-10 h-10 rounded-xl bg-[#e6f9ff] text-[#007a99] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
               01
             </div>
-            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#05cdff] mb-0.5">
+            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#007a99] mb-0.5">
               DEVICE-NATIVE
             </div>
             <h3 class="text-xl font-black text-[#191817] mb-1">
               No Projector Needed
             </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#6c6861] font-medium leading-relaxed">
               Questions & choices right on player screens. No TV or shared display needed.
             </p>
           </div>
@@ -330,7 +377,7 @@ const faqSchema = {
             <h3 class="text-xl font-black text-[#191817] mb-1">
               Live Countdown Timer
             </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#6c6861] font-medium leading-relaxed">
               Everyone plays at the same second with live WebSockets. Pure excitement.
             </p>
           </div>
@@ -339,7 +386,7 @@ const faqSchema = {
         <!-- Card 3: EASY TO JOIN -->
         <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
           <div>
-            <div class="w-10 h-10 rounded-xl bg-[#e6ffe6] text-[#00cc05] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
+            <div class="w-10 h-10 rounded-xl bg-[#e6ffe6] text-[#08660a] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
               03
             </div>
             <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#08660a] mb-0.5">
@@ -348,7 +395,7 @@ const faqSchema = {
             <h3 class="text-xl font-black text-[#191817] mb-1">
               5-Letter Game PIN
             </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#6c6861] font-medium leading-relaxed">
               Join in under 3 seconds. No app store downloads, no accounts, no fuss.
             </p>
           </div>
@@ -370,7 +417,7 @@ const faqSchema = {
         <h3 class="text-3xl sm:text-4xl lg:text-[38px] font-black text-[#191817] tracking-tight mb-3">
           Got feedback? Talk to the team.
         </h3>
-        <p class="text-sm sm:text-base lg:text-[17px] text-[#77736c] font-medium max-w-lg mx-auto mb-6 leading-relaxed">
+        <p class="text-sm sm:text-base lg:text-[17px] text-[#6c6861] font-medium max-w-lg mx-auto mb-6 leading-relaxed">
           Found a bug? Got a feature idea? Want to tell us how your first quiz went?<br class="hidden sm:inline" />
           <strong class="text-[#191817] font-bold">We actually read everything.</strong>
         </p>
@@ -383,7 +430,7 @@ const faqSchema = {
           <span>&rarr;</span>
         </a>
 
-        <p class="mt-5 text-xs sm:text-sm lg:text-[14.5px] font-hand text-[#77736c] max-w-md mx-auto">
+        <p class="mt-5 text-xs sm:text-sm lg:text-[14.5px] font-hand text-[#6c6861] max-w-md mx-auto">
           Replies may take 6–7 business days. Our entire team is currently one developer. 😭
         </p>
       </div>
@@ -398,7 +445,7 @@ const faqSchema = {
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#191817] tracking-tight">
           Frequently Asked Questions
         </h2>
-        <p class="text-base text-[#77736c] font-medium mt-2">
+        <p class="text-base text-[#6c6861] font-medium mt-2">
           Everything you need to know about playing and hosting online multiplayer quizzes on Koozy.
         </p>
       </div>
@@ -409,7 +456,7 @@ const faqSchema = {
             <h3 class="font-black text-lg sm:text-xl text-[#191817] mb-2 leading-snug">
               {item.question}
             </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#6c6861] font-medium leading-relaxed">
               {item.answer}
             </p>
           </div>
@@ -432,146 +479,6 @@ const faqSchema = {
 
     <!-- SECTION 8: THE MODERN ONLINE MULTIPLAYER QUIZ (Final section - SEO Editorial Guide) -->
     <section class="py-14 md:py-20 border-t border-[#d8d3ca] blur-in-item" style="--blur-order: 14;">
-      <div class="text-center max-w-xl mx-auto mb-8">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#191817] tracking-tight">
-          Why Koozy?
-        </h2>
-        <p class="text-base text-[#77736c] font-medium mt-1">
-          A live multiplayer quiz platform built for screens. Real-time quizzes made for humans.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Card 1: DEVICE-NATIVE -->
-        <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-[#e6f9ff] text-[#05cdff] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
-              01
-            </div>
-            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#05cdff] mb-0.5">
-              DEVICE-NATIVE
-            </div>
-            <h3 class="text-xl font-black text-[#191817] mb-1">
-              No Projector Needed
-            </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
-              Questions & choices right on player screens. No TV or shared display needed.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 2: LIVE & SYNCHRONIZED -->
-        <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-[#eeeafd] text-[#6c4de8] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
-              02
-            </div>
-            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#6c4de8] mb-0.5">
-              SYNCHRONIZED
-            </div>
-            <h3 class="text-xl font-black text-[#191817] mb-1">
-              Live Countdown Timer
-            </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
-              Everyone plays at the same second with live WebSockets. Pure excitement.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 3: EASY TO JOIN -->
-        <div class="kz-card-tactile p-5 bg-white flex flex-col justify-between shadow-[3.5px_3.5px_0_#191817]">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-[#e6ffe6] text-[#00cc05] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] flex items-center justify-center font-mono font-black text-lg mb-3">
-              03
-            </div>
-            <div class="font-mono text-[11px] font-black uppercase tracking-wider text-[#08660a] mb-0.5">
-              ZERO INSTALL
-            </div>
-            <h3 class="text-xl font-black text-[#191817] mb-1">
-              5-Letter Game PIN
-            </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
-              Join in under 3 seconds. No app store downloads, no accounts, no fuss.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: BUILT FOR MORE THAN CLASSROOMS (Interactive Audience Showcase) -->
-    <AudienceSection client:visible />
-
-    <!-- SECTION 6: CONTACT US / FEEDBACK (3-5% larger on large screens) -->
-    <section class="py-12 md:py-16 border-t border-[#d8d3ca]">
-      <div class="kz-card-tactile bg-white p-8 sm:p-11 border-2 border-[#191817] shadow-[5px_5px_0_#191817] rounded-3xl max-w-3xl mx-auto text-center">
-        <span class="font-hand text-base sm:text-lg lg:text-[19px] font-bold text-[#6c4de8] block mb-1.5">
-          say hello ✦
-        </span>
-        <h3 class="text-3xl sm:text-4xl lg:text-[38px] font-black text-[#191817] tracking-tight mb-3">
-          Got feedback? Talk to the team.
-        </h3>
-        <p class="text-sm sm:text-base lg:text-[17px] text-[#77736c] font-medium max-w-lg mx-auto mb-6 leading-relaxed">
-          Found a bug? Got a feature idea? Want to tell us how your first quiz went?<br class="hidden sm:inline" />
-          <strong class="text-[#191817] font-bold">We actually read everything.</strong>
-        </p>
-
-        <a
-          href="/contact/"
-          class="kz-btn-primary px-7 py-3 rounded-xl font-bold text-sm sm:text-base lg:text-[17px] inline-flex items-center gap-2 shadow-[3px_3px_0_#191817]"
-        >
-          <span>Contact us</span>
-          <span>&rarr;</span>
-        </a>
-
-        <p class="mt-5 text-xs sm:text-sm lg:text-[14.5px] font-hand text-[#77736c] max-w-md mx-auto">
-          Replies may take 6–7 business days. Our entire team is currently one developer. 😭
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 7: FREQUENTLY ASKED QUESTIONS (Second-last section) -->
-    <section class="py-14 md:py-20 border-t border-[#d8d3ca]">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="font-hand text-2xl text-[#6c4de8] -rotate-2 select-none mb-1">
-          got questions? ✦
-        </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#191817] tracking-tight">
-          Frequently Asked Questions
-        </h2>
-        <p class="text-base text-[#77736c] font-medium mt-2">
-          Everything you need to know about playing and hosting online multiplayer quizzes on Koozy.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
-        {faqItems.map((item) => (
-          <div class="kz-card-tactile p-6 sm:p-7 bg-white flex flex-col justify-start">
-            <h3 class="font-black text-lg sm:text-xl text-[#191817] mb-2 leading-snug">
-              {item.question}
-            </h3>
-            <p class="text-xs sm:text-sm text-[#77736c] font-medium leading-relaxed">
-              {item.answer}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div class="text-center mt-8">
-        <a
-          href="/faq/"
-          class="text-xs sm:text-sm font-bold text-[#6c4de8] hover:underline inline-flex items-center gap-1.5"
-        >
-          <span>View all frequently asked questions</span>
-          <span>&rarr;</span>
-        </a>
-      </div>
-
-      <!-- FAQPage JSON-LD Structured Data for Search Engines -->
-      <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
-    </section>
-
-    <!-- SECTION 8: THE MODERN ONLINE MULTIPLAYER QUIZ (Final section - SEO Editorial Guide) -->
-    <section class="py-14 md:py-20 border-t border-[#d8d3ca]">
       <div class="kz-card-tactile bg-white p-7 sm:p-12 border-2 border-[#191817] shadow-[5px_5px_0_#191817] rounded-3xl">
         <div class="max-w-3xl mb-10">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#eeeafd] border border-[#c9bfff] rounded-full text-xs font-mono font-bold text-[#6c4de8] mb-3">
@@ -581,12 +488,12 @@ const faqSchema = {
           <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#191817] tracking-tight leading-tight">
             The Modern Online Multiplayer Quiz Experience
           </h2>
-          <p class="text-base sm:text-lg text-[#77736c] font-medium mt-3 leading-relaxed">
+          <p class="text-base sm:text-lg text-[#6c6861] font-medium mt-3 leading-relaxed">
             Everything you need to know about hosting, creating, and playing live trivia games on Koozy.
           </p>
         </div>
 
-        <div class="space-y-8 text-sm sm:text-base text-[#77736c] leading-relaxed">
+        <div class="space-y-8 text-sm sm:text-base text-[#6c6861] leading-relaxed">
           <!-- Block 1 -->
           <div class="p-6 sm:p-8 bg-[#fffdf7] border-2 border-[#191817] rounded-2xl shadow-[3px_3px_0_#191817]">
             <h3 class="text-xl sm:text-2xl font-black text-[#191817] mb-3">
@@ -609,7 +516,7 @@ const faqSchema = {
               One of the biggest hurdles when trying to start a free <strong class="text-[#191817]">online multiplayer quiz</strong> is friction. Most platforms force every participant to install a separate mobile app, create user accounts, or verify email addresses just to join a ten-minute session. That friction kills momentum before the first question even starts.
             </p>
             <p>
-              With Koozy, joining takes three seconds. The host starts a session and shares an easy-to-read, 5-letter Game PIN. Participants open any web browser on iOS, Android, macOS, Windows, or ChromeOS, enter the code with a nickname, and instantly join the lobby. Because Koozy runs entirely in modern browsers through high-speed WebSockets, you get native performance, responsive tactile animations, and real-time audio effects without downloading anything from an app store.
+              With Koozy, joining takes three seconds. The host starts a session and shares an easy-to-read, 5-letter Game PIN. Participants open any web browser on iOS, Android, macOS, Windows, or ChromeOS, enter the code with a nickname, and instantly join the lobby. Because Koozy runs entirely in modern browsers through high-speed <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" target="_blank" rel="noopener noreferrer" class="text-[#6c4de8] font-bold underline hover:text-[#191817] transition-colors">WebSockets</a>, you get native performance, responsive tactile animations, and real-time audio effects without downloading anything from an app store.
             </p>
           </div>
 
@@ -626,7 +533,7 @@ const faqSchema = {
                 <strong class="text-[#191817]">Build Custom Question Sets:</strong> Write your own questions from scratch with custom timers, rich formatting, and four balanced options.
               </li>
               <li>
-                <strong class="text-[#191817]">Generate Instantly with AI:</strong> Use Koozy's free <a href="/ai-quiz-maker/" class="text-[#6c4de8] font-bold underline hover:text-[#191817] transition-colors">AI quiz generator</a> powered by Google Gemini to turn any curriculum topic, pop culture subject, or work theme into verified 4-choice questions in under five seconds.
+                <strong class="text-[#191817]">Generate Instantly with AI:</strong> Use Koozy's free <a href="/ai-quiz-maker/" class="text-[#6c4de8] font-bold underline hover:text-[#191817] transition-colors">AI quiz generator</a> powered by <a href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer" class="text-[#6c4de8] font-bold underline hover:text-[#191817] transition-colors">Google Gemini</a> to turn any curriculum topic, pop culture subject, or work theme into verified 4-choice questions in under five seconds.
               </li>
               <li>
                 <strong class="text-[#191817]">Moderate Live Lobbies:</strong> Manage players in real time, admit participants, kick trolls, and monitor live submission progress on an authoritative host dashboard.
@@ -640,11 +547,51 @@ const faqSchema = {
               Why Groups Choose Koozy for Live Trivia
             </h3>
             <p class="mb-3">
-              If you have ever hosted a traditional classroom trivia game, you know how frustrating it is when remote participants cannot read small projector text or when strict participant limits block your group behind an expensive paywall. Koozy eliminates those barriers. As a modern <strong class="text-[#191817]">online multiplayer quiz</strong> platform, Koozy provides device-native clarity, unlimited live participants on asynchronous Daphne servers, and clean scoring where correct answers earn 1,000 points on a synchronized global countdown clock.
+              If you have ever hosted a traditional classroom trivia game, you know how frustrating it is when remote participants cannot read small projector text or when strict participant limits block your group behind an expensive paywall. Koozy eliminates those barriers. As a modern <strong class="text-[#191817]">online multiplayer quiz</strong> platform, Koozy provides device-native clarity, unlimited live participants on asynchronous <a href="https://channels.readthedocs.io/" target="_blank" rel="noopener noreferrer" class="text-[#6c4de8] font-bold underline hover:text-[#191817] transition-colors">Daphne</a> servers, and clean scoring where correct answers earn 1,000 points on a synchronized global countdown clock.
             </p>
             <p>
               Scoring on Koozy is fully automated, transparent, and immediate. As participants submit answers, progress indicators update live for the host. When the synchronized countdown expires, final scores are calculated in milliseconds. Players receive an instant scorecard highlighting correct solutions, while the host dashboard reveals a celebratory top-three podium.
             </p>
+          </div>
+
+          <!-- Compact Comparison Table -->
+          <div class="p-6 sm:p-8 bg-[#fffdf7] border-2 border-[#191817] rounded-2xl shadow-[3px_3px_0_#191817]">
+            <h3 class="text-xl sm:text-2xl font-black text-[#191817] mb-4">
+              Koozy vs. Traditional Quiz Tools
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b-2 border-[#191817] text-[#191817] font-black">
+                    <th class="py-2.5 pr-4">Feature</th>
+                    <th class="py-2.5 px-4 text-[#6c4de8]">Koozy</th>
+                    <th class="py-2.5 pl-4 text-[#6c6861]">Projector Tools</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#d8d3ca]">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-bold text-[#191817]">Questions</td>
+                    <td class="py-2.5 px-4 font-bold text-[#191817]">On every screen</td>
+                    <td class="py-2.5 pl-4">Shared screen only</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-bold text-[#191817]">Join flow</td>
+                    <td class="py-2.5 px-4 font-bold text-[#191817]">5-letter PIN</td>
+                    <td class="py-2.5 pl-4">App or account</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-bold text-[#191817]">AI builder</td>
+                    <td class="py-2.5 px-4 font-bold text-[#191817]">Gemini (&lt;5s)</td>
+                    <td class="py-2.5 pl-4">Manual or paid</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-bold text-[#191817]">Price</td>
+                    <td class="py-2.5 px-4 font-bold text-[#08660a]">$0 free</td>
+                    <td class="py-2.5 pl-4">Paywalled tiers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <!-- Block 5 -->

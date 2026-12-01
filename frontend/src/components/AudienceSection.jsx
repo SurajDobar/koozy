@@ -104,7 +104,7 @@ export default function AudienceSection() {
           <h4 className="text-xl sm:text-2xl font-black text-[#191817] mb-2.5">
             {current.heading}
           </h4>
-          <p className="text-sm sm:text-base text-[#77736c] font-medium leading-relaxed mb-5">
+          <p className="text-sm sm:text-base text-[#6c6861] font-medium leading-relaxed mb-5">
             {current.explanation}
           </p>
 

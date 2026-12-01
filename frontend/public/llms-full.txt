@@ -1,0 +1,62 @@
+# Koozy — Full Platform Reference
+
+> Koozy (https://koozy.live) is a free, real-time online multiplayer quiz and live trivia platform built for classrooms, game nights, remote teams, and events.
+
+## What Is Koozy?
+
+Koozy is a browser-based online multiplayer quiz platform. Unlike traditional projector-based trivia tools where players only see colored shape buttons on their phones, Koozy renders the full question text and all four answer choices directly on every participant's screen. Gameplay is synchronized across all devices via WebSockets and a global countdown timer.
+
+## Key Capabilities
+
+1. **Device-Native Question Rendering:** No TV, overhead projector, or screen-sharing is required. Remote and in-person players see the exact same question and options on their own devices.
+2. **5-Letter Game PIN Joining:** Hosts launch a live session to generate a unique 5-letter Game PIN. Players open https://koozy.live/join/ in any modern browser, enter the PIN and a nickname, and join the waiting lobby in seconds without installing an app or creating an account.
+3. **Google Gemini AI Quiz Generator:** Hosts can generate multiple-choice questions on any topic in seconds using Google Gemini AI, then edit, reorder, or customize timers before launching.
+4. **Custom Quiz Authoring & JSON Support:** Hosts can write questions from scratch, configure countdown timers, and import or export JSON question sets.
+5. **Real-Time Host Moderation & Scoring:** Hosts can admit or remove participants from the live lobby, track live answer submissions, and display automated scorecards (up to 1,000 points per correct answer) and a top-three podium.
+6. **Free Access:** Hosting, real-time multiplayer rooms, live leaderboards, automated scoring, and daily Gemini AI quiz generations are free.
+
+## How to Host and Play
+
+### Host Workflow
+1. Sign in with Google at https://koozy.live/host/quizzes/.
+2. Create a quiz manually or generate multiple-choice questions with Google Gemini AI.
+3. Click **Start Live Session** to open the real-time WebSocket waiting lobby and receive a 5-letter Game PIN.
+4. Share the Game PIN with participants and start the quiz when everyone is in the lobby.
+5. Monitor live submissions and review instant scorecards and the final podium.
+
+### Player Workflow
+1. Visit https://koozy.live/join/ on any phone, tablet, or desktop browser.
+2. Enter the 5-letter Game PIN and choose a nickname.
+3. Answer each question on your screen before the synchronized countdown timer expires.
+4. View your instant scorecard and leaderboard rank after each round.
+
+## Public Routes
+
+- `https://koozy.live/` — Main landing page, product overview, interactive walkthrough, and FAQ
+- `https://koozy.live/live-quiz/` — Live multiplayer quiz hosting overview
+- `https://koozy.live/ai-quiz-maker/` — Google Gemini AI quiz generator overview
+- `https://koozy.live/how-it-works/` — Detailed host and player step-by-step guide
+- `https://koozy.live/faq/` — Frequently asked questions
+- `https://koozy.live/about/` — About Koozy
+- `https://koozy.live/contact/` — Contact and feedback
+- `https://koozy.live/privacy/` — Privacy policy
+- `https://koozy.live/terms/` — Terms of service
+
+## Frequently Asked Questions
+
+**What is an online multiplayer quiz?**
+An online multiplayer quiz is a live trivia game where multiple participants answer questions simultaneously from their own devices. On Koozy, questions and four choices appear directly on each player's screen, synchronized to a live countdown timer managed over WebSockets without requiring a projector.
+
+**Do players need to download an app or create an account?**
+No. Players join 100% as guests on phones, tablets, or laptops. No app store download, installation, or account registration is needed for participants.
+
+**Can I use my own questions in Koozy?**
+Yes. Hosts can write custom questions and choices from scratch, adjust countdown timers, reorder questions, or import and export JSON question sets, as well as edit AI-generated drafts.
+
+**Is Koozy free to use?**
+Yes. Koozy is completely free for hosts and players. Real-time multiplayer rooms, live leaderboards, automated scoring, and daily Gemini AI quiz generations are included without paywalls.
+
+## Contact
+
+- Website: https://koozy.live
+- Support Email: surajdobardev@gmail.com

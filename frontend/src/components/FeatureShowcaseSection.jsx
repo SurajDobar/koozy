@@ -145,9 +145,9 @@ export default function FeatureShowcaseSection() {
                   className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     activeCard === idx
                       ? 'bg-[#191817] text-white shadow-[1px_1px_0_#191817]'
-                      : 'text-[#77736c] hover:text-[#191817] hover:bg-[#f7f5ef]'
+                      : 'text-[#6c6861] hover:text-[#191817] hover:bg-[#f7f5ef]'
                   }`}
-                  aria-label={`Scroll to feature ${item.letter}: ${item.label}`}
+                  aria-label={`${item.letter} ${item.label} — scroll to feature`}
                 >
                   <span className="font-mono font-black">{item.letter}</span>
                   <span className="hidden md:inline">{item.label}</span>
@@ -430,7 +430,7 @@ export default function FeatureShowcaseSection() {
                             <span>+ Create Quiz</span>
                           </a>
                         </div>
-                        <span className="hidden sm:inline-block font-mono text-[10px] font-bold text-[#77736c]">
+                        <span className="hidden sm:inline-block font-mono text-[10px] font-bold text-[#6c6861]">
                           1 Quiz Ready
                         </span>
                       </div>
@@ -442,14 +442,14 @@ export default function FeatureShowcaseSection() {
                             <span className="bg-[#eeeafd] text-[#6c4de8] text-[10px] font-bold px-2 py-0.5 rounded-md border border-[#c9bfff]">
                               Science & Trivia
                             </span>
-                            <span className="text-[10px] font-semibold text-[#77736c]">
+                            <span className="text-[10px] font-semibold text-[#6c6861]">
                               Medium · 300s
                             </span>
                           </div>
                           <h4 className="text-sm sm:text-base font-black text-[#191817] leading-tight">
                             Space & Astronomy Blitz
                           </h4>
-                          <p className="text-[11px] text-[#77736c] font-medium mt-0.5 mb-3">
+                          <p className="text-[11px] text-[#6c6861] font-medium mt-0.5 mb-3">
                             10 Questions · 4 choices each · Ready to play
                           </p>
                         </div>
@@ -477,7 +477,7 @@ export default function FeatureShowcaseSection() {
                       </div>
 
                       {/* Footnote matching real product */}
-                      <div className="flex items-center justify-between text-[10px] text-[#77736c] font-mono px-1">
+                      <div className="flex items-center justify-between text-[10px] text-[#6c6861] font-mono px-1">
                         <span>✓ Click "Download .json" to save offline</span>
                         <span>Full Data Portability</span>
                       </div>
@@ -493,20 +493,24 @@ export default function FeatureShowcaseSection() {
         </div>
 
         {/* Footer Navigation Cue / Progress Bar */}
-        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex items-center justify-between text-xs font-bold text-[#77736c] z-20 shrink-0">
-          <div className="flex items-center gap-2">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 flex items-center justify-between text-xs font-bold text-[#6c6861] z-20 shrink-0">
+          <div className="flex items-center gap-1">
             {[0, 1, 2].map((idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => scrollToCard(idx)}
                 aria-label={`Go to feature card ${idx + 1}`}
-                className={`h-2 sm:h-2.5 rounded-full transition-all cursor-pointer ${
-                  activeCard === idx
-                    ? 'w-8 bg-[#6c4de8]'
-                    : 'w-2.5 bg-[#d8d3ca] hover:bg-[#77736c]'
-                }`}
-              />
+                className="min-w-6 min-h-6 flex items-center justify-center cursor-pointer group"
+              >
+                <span
+                  className={`h-2 sm:h-2.5 rounded-full transition-all block ${
+                    activeCard === idx
+                      ? 'w-8 bg-[#6c4de8]'
+                      : 'w-2.5 bg-[#d8d3ca] group-hover:bg-[#6c6861]'
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

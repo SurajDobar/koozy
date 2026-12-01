@@ -1,0 +1,27 @@
+# Koozy
+
+> Koozy (https://koozy.live) is a free, real-time online multiplayer quiz and live trivia platform. Hosts can create custom multiple-choice quizzes or generate questions in seconds with Google Gemini AI, share a 5-letter Game PIN, and run synchronized live games where questions and answers render directly on every player's own screen—no projector or app download required.
+
+## Core Pages
+
+- [Home](https://koozy.live/): Overview of Koozy, live multiplayer quiz features, interactive walkthrough, and FAQ.
+- [Live Quiz](https://koozy.live/live-quiz/): Details on hosting real-time synchronized trivia sessions with WebSockets and 5-letter PINs.
+- [AI Quiz Maker](https://koozy.live/ai-quiz-maker/): Generate balanced 4-choice quiz questions from any topic using Google Gemini AI.
+- [How It Works](https://koozy.live/how-it-works/): Step-by-step guide for hosts and players from quiz creation to live podium.
+- [FAQ](https://koozy.live/faq/): Answers to common questions about hosting, joining, pricing, and customization.
+- [About](https://koozy.live/about/): Information about the Koozy platform and mission.
+- [Contact](https://koozy.live/contact/): Support and feedback contact information.
+
+## Key Facts
+
+- **Pricing:** 100% free for hosts and players with no paywalls.
+- **Device-Native:** Full questions and all four answer choices appear directly on each participant's phone, tablet, or laptop.
+- **Instant Join:** Players join as guests at https://koozy.live/join/ using a 5-letter Game PIN and a nickname—no app download or account required.
+- **Synchronized Gameplay:** Real-time WebSocket lobbies and global countdown timers keep every participant in sync.
+- **AI Generation:** Built-in Google Gemini AI multiple-choice question generator with full manual editing and JSON import/export support.
+
+## Optional
+
+- [Full Documentation](https://koozy.live/llms-full.txt): Extended markdown reference for Koozy features, workflows, and FAQs.
+- [Privacy Policy](https://koozy.live/privacy/): Data handling and privacy terms.
+- [Terms of Service](https://koozy.live/terms/): Usage terms for Koozy.

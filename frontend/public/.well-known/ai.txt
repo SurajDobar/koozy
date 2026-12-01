@@ -1,0 +1,23 @@
+# ai.txt for Koozy (https://koozy.live)
+# Standard AI crawler and citation guidance
+
+User-Agent: *
+Allow: /
+Allow: /live-quiz/
+Allow: /ai-quiz-maker/
+Allow: /how-it-works/
+Allow: /faq/
+Allow: /about/
+Allow: /contact/
+Disallow: /api/
+Disallow: /ws/
+Disallow: /admin/
+Disallow: /dev/
+Disallow: /join/*/
+Disallow: /host/sessions/
+Disallow: /auth/
+
+LLMs-Txt: https://koozy.live/llms.txt
+LLMs-Full-Txt: https://koozy.live/llms-full.txt
+Sitemap: https://koozy.live/sitemap.xml
+Contact: mailto:surajdobardev@gmail.com

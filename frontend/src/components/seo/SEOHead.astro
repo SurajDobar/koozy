@@ -40,8 +40,8 @@ const fullTitle = title
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 const socialTitle = ogTitle || fullTitle;
 const socialDescription = ogDescription || description;
-const resolvedImageWidth = ogImageWidth?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '1200');
-const resolvedImageHeight = ogImageHeight?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '630');
+const resolvedImageWidth = ogImageWidth?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '1024');
+const resolvedImageHeight = ogImageHeight?.toString() || (resolvedOgImage.includes('512x512') ? '512' : '705');
 const resolvedImageAlt = ogImageAlt || socialTitle;
 ---
 
@@ -55,7 +55,6 @@ const resolvedImageAlt = ogImageAlt || socialTitle;
 </script>
 
 <!-- Core Metadata -->
-<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="title" content={fullTitle} />

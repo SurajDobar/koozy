@@ -7,11 +7,28 @@ export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://koozy.live',
   integrations: [react()],
   outDir: './dist-astro',
+  devToolbar: {
+    enabled: false,
+  },
   vite: {
     plugins: [tailwindcss()],
     server: {
       proxy: {
-        '/api': 'http://localhost:8000',
+        '/api': {
+          target: 'http://localhost:8000',
+          configure: (proxy) => {
+            proxy.on('error', (_err, req, res) => {
+              if (res.headersSent) return;
+              if (req.url?.startsWith('/api/auth/me')) {
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ is_authenticated: false, user: null }));
+              } else {
+                res.writeHead(502, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ error: 'Backend unavailable' }));
+              }
+            });
+          },
+        },
         '^/auth/(google|logout)': {
           target: 'http://localhost:8000',
         },

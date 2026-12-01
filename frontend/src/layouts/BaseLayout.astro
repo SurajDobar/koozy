@@ -48,12 +48,23 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1396295956139390"
-      crossorigin="anonymous"></script>
-    <!-- Umami Analytics -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="1da35d03-c4c3-4a9b-9aca-48c9e3d21981"></script>
-    
+    <meta charset="utf-8" />
+    <!-- Google AdSense (Deferred until window load to avoid blocking LCP/TBT) -->
+    <script is:inline>
+      (function(w,d){
+        function initAdSense(){
+          if(w.__adsenseLoaded)return;
+          w.__adsenseLoaded=1;
+          var s=d.createElement("script");
+          s.async=true;
+          s.crossOrigin="anonymous";
+          s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1396295956139390";
+          d.head.appendChild(s);
+        }
+        if(d.readyState==="complete"){initAdSense();}
+        else{w.addEventListener("load",initAdSense);}
+      })(window,document);
+    </script>
      
      <SEOHead
       title={title}
@@ -69,29 +80,6 @@ const {
       canonical={canonical}
       schema={schema}
     />
-    <!-- BEGIN PLERDY CODE (Deferred until window load for optimal LCP) -->
-    <script data-plerdy_code="1" is:inline>
-      (function(w,d){
-        function initPlerdy() {
-          if(w.__plerdyCode)return;
-          w.__plerdyCode=1;
-          w._protocol=w.location.protocol==="https:"?"https://":"http://";
-          w._site_hash_code="8e04f2b192c313f2dc4a86e81c3098ad";
-          w._suid=81663;
-          var s=d.createElement("script");
-          s.async=true;
-          s.referrerPolicy="strict-origin-when-cross-origin";
-          s.src="https://a.plerdy.com/public/js/click/main.js?v="+Math.random();
-          d.head.appendChild(s);
-        }
-        if (d.readyState === "complete") {
-          initPlerdy();
-        } else {
-          w.addEventListener("load", initPlerdy);
-        }
-      })(window,document);
-    </script>
-    <!-- END PLERDY CODE -->
   </head>
   <body class="bg-[#f7f5ef] text-[#191817] min-h-screen flex flex-col justify-between selection:bg-[#c9bfff] selection:text-[#191817]">
     

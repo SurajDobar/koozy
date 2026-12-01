@@ -160,7 +160,7 @@ export default function HowKoozyWorksSection() {
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#191817] tracking-tight">
           See how Koozy works
         </h2>
-        <p className="font-hand text-base sm:text-lg text-[#77736c] font-normal mt-1">
+        <p className="font-hand text-base sm:text-lg text-[#6c6861] font-normal mt-1">
           Pick your role to see the flow ✦
         </p>
       </div>
@@ -312,7 +312,7 @@ function HostCreateVisual() {
           <span className="block text-[9px] sm:text-[10px] font-bold text-[#191817] uppercase tracking-wider mb-0.5 sm:mb-1">
             DESCRIPTION (OPTIONAL)
           </span>
-          <div className="w-full bg-[#fcfbf9] border-2 border-[#d8d3ca] rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs text-[#77736c]">
+          <div className="w-full bg-[#fcfbf9] border-2 border-[#d8d3ca] rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs text-[#6c6861]">
             Short summary for your students...
           </div>
         </div>
@@ -332,7 +332,7 @@ function HostCreateVisual() {
             </span>
             <div className="bg-[#fcfbf9] border-2 border-[#d8d3ca] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-[#191817] flex items-center justify-between">
               <span>Medium</span>
-              <span className="text-[8px] sm:text-[9px] text-[#77736c]">▼</span>
+              <span className="text-[8px] sm:text-[9px] text-[#6c6861]">▼</span>
             </div>
           </div>
           <div>
@@ -369,7 +369,7 @@ function HostCreateVisual() {
 function HostShareVisual({ copied, onCopy }) {
   return (
     <div className="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-5 text-[#191817] border-2 border-[#191817] shadow-[2.5px_2.5px_0_#191817] sm:shadow-[3px_3px_0_#191817] text-center max-w-sm mx-auto">
-      <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-[#77736c] uppercase block mb-0.5">
+      <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-[#6c6861] uppercase block mb-0.5">
         ASDF
       </span>
 
@@ -402,7 +402,7 @@ function HostShareVisual({ copied, onCopy }) {
           <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           <span>0 Players in Lobby</span>
         </div>
-        <span className="italic text-[11px] sm:text-xs text-[#77736c]">
+        <span className="italic text-[11px] sm:text-xs text-[#6c6861]">
           Waiting for players to join with the PIN...
         </span>
       </div>
@@ -417,21 +417,21 @@ function HostShareVisual({ copied, onCopy }) {
 
         <div className="border-2 border-[#191817] rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 bg-white shadow-[1.5px_1.5px_0_#191817] sm:shadow-[2px_2px_0_#191817] inline-flex items-center justify-center gap-1.5 sm:gap-2">
           <div className="text-center">
-            <span className="block text-[7px] sm:text-[8px] font-mono text-[#77736c] uppercase">HOUR</span>
+            <span className="block text-[7px] sm:text-[8px] font-mono text-[#6c6861] uppercase">HOUR</span>
             <div className="bg-[#f7f5ef] border border-[#d8d3ca] rounded-md sm:rounded-lg px-2 sm:px-2.5 py-0.5 font-mono font-bold text-xs sm:text-sm">
               00
             </div>
           </div>
           <span className="font-mono font-bold text-xs sm:text-sm">:</span>
           <div className="text-center">
-            <span className="block text-[7px] sm:text-[8px] font-mono text-[#77736c] uppercase">MIN</span>
+            <span className="block text-[7px] sm:text-[8px] font-mono text-[#6c6861] uppercase">MIN</span>
             <div className="bg-[#f7f5ef] border border-[#d8d3ca] rounded-md sm:rounded-lg px-2 sm:px-2.5 py-0.5 font-mono font-bold text-xs sm:text-sm">
               05
             </div>
           </div>
           <span className="font-mono font-bold text-xs sm:text-sm">:</span>
           <div className="text-center">
-            <span className="block text-[7px] sm:text-[8px] font-mono text-[#77736c] uppercase">SEC</span>
+            <span className="block text-[7px] sm:text-[8px] font-mono text-[#6c6861] uppercase">SEC</span>
             <div className="bg-[#f7f5ef] border border-[#d8d3ca] rounded-md sm:rounded-lg px-2 sm:px-2.5 py-0.5 font-mono font-bold text-xs sm:text-sm">
               00
             </div>
@@ -456,14 +456,14 @@ function HostManageVisual() {
     <div className="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-5 text-[#191817] border-2 border-[#191817] shadow-[2.5px_2.5px_0_#191817] sm:shadow-[3px_3px_0_#191817] text-left">
       <div className="flex items-start justify-between gap-2 sm:gap-3 mb-2 sm:mb-3">
         <div>
-          <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#ff5f56] uppercase mb-0.5 sm:mb-1">
+          <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#d42c24] uppercase mb-0.5 sm:mb-1">
             <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f56] animate-pulse"></span>
             <span>LIVE QUIZ RUNNING</span>
           </div>
           <h4 className="text-xl sm:text-2xl font-black text-[#191817] leading-none mb-0.5 sm:mb-1">
             asdf
           </h4>
-          <span className="text-[11px] sm:text-xs text-[#77736c] font-medium">
+          <span className="text-[11px] sm:text-xs text-[#6c6861] font-medium">
             1 Questions · 1 Students · PIN: <strong className="text-[#191817] font-mono">S4QQG</strong>
           </span>
         </div>
@@ -471,7 +471,7 @@ function HostManageVisual() {
         <div className="border-2 border-[#191817] rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 bg-white shadow-[1.5px_1.5px_0_#191817] sm:shadow-[2px_2px_0_#191817] flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#6c4de8]" />
           <div>
-            <span className="block text-[7px] sm:text-[8px] font-mono font-bold text-[#77736c] uppercase leading-none">
+            <span className="block text-[7px] sm:text-[8px] font-mono font-bold text-[#6c6861] uppercase leading-none">
               REMAINING
             </span>
             <span className="font-mono font-black text-base sm:text-xl text-[#191817]">
@@ -486,7 +486,7 @@ function HostManageVisual() {
       <div className="mb-2.5 sm:mb-4">
         <div className="flex items-center justify-between text-[11px] sm:text-xs font-bold text-[#191817] mb-1 sm:mb-1.5">
           <span>Quiz Submissions</span>
-          <span className="text-[10px] sm:text-xs text-[#77736c] font-medium">1 / 1 submitted (100%)</span>
+          <span className="text-[10px] sm:text-xs text-[#6c6861] font-medium">1 / 1 submitted (100%)</span>
         </div>
         <div className="w-full bg-[#f0ece1] rounded-full h-2 sm:h-2.5 overflow-hidden">
           <div className="bg-[#6c4de8] h-full rounded-full" style={{ width: '100%' }}></div>
@@ -494,7 +494,7 @@ function HostManageVisual() {
       </div>
 
       <div className="mb-2.5 sm:mb-4">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#77736c] uppercase mb-1.5 sm:mb-2">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#6c6861] uppercase mb-1.5 sm:mb-2">
           <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           <span>STUDENT STATUS</span>
         </div>
@@ -512,7 +512,7 @@ function HostManageVisual() {
         <button
           type="button"
           onClick={() => playSfx('warning')}
-          className="border-2 border-[#ff0000] text-[#ff0000] bg-white hover:bg-[#ffebe8] px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-black shadow-[1.5px_1.5px_0_#ff0000] sm:shadow-[2px_2px_0_#ff0000] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors"
+          className="border-2 border-[#ff0000] text-[#d90000] bg-white hover:bg-[#ffebe8] px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-black shadow-[1.5px_1.5px_0_#ff0000] sm:shadow-[2px_2px_0_#ff0000] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors"
         >
           <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-[#ff0000] rounded-xs inline-block"></span>
           <span>End Quiz Early</span>
@@ -532,7 +532,7 @@ function HostResultsVisual() {
         <h4 className="text-xl sm:text-2xl font-black text-[#191817] tracking-tight leading-tight">
           Leaderboard & Results
         </h4>
-        <span className="text-[11px] sm:text-xs text-[#77736c]">asdf · 1 Questions</span>
+        <span className="text-[11px] sm:text-xs text-[#6c6861]">asdf · 1 Questions</span>
       </div>
 
       <div className="bg-[#fcfbf9] border border-[#e5e0d8] rounded-lg sm:rounded-xl p-2 sm:p-3 mb-2 sm:mb-3">
@@ -541,10 +541,10 @@ function HostResultsVisual() {
             <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6c4de8]" />
             <span>Final Standings</span>
           </div>
-          <span className="text-[9px] sm:text-[10px] text-[#77736c]">1 Total Student</span>
+          <span className="text-[9px] sm:text-[10px] text-[#6c6861]">1 Total Student</span>
         </div>
 
-        <div className="grid grid-cols-12 text-[9px] sm:text-[10px] font-mono font-bold text-[#77736c] uppercase py-1 border-b border-[#191817]">
+        <div className="grid grid-cols-12 text-[9px] sm:text-[10px] font-mono font-bold text-[#6c6861] uppercase py-1 border-b border-[#191817]">
           <span className="col-span-2">RANK</span>
           <span className="col-span-5">STUDENT</span>
           <span className="col-span-2 text-center">SCORE</span>
@@ -609,7 +609,7 @@ function PlayerJoinVisual() {
       <h4 className="text-xl sm:text-2xl font-black text-[#191817] tracking-tight leading-tight mb-0.5 sm:mb-1">
         Join Live Quiz
       </h4>
-      <p className="text-[11px] sm:text-xs text-[#77736c] max-w-xs mx-auto mb-2.5 sm:mb-4 leading-relaxed font-medium">
+      <p className="text-[11px] sm:text-xs text-[#6c6861] max-w-xs mx-auto mb-2.5 sm:mb-4 leading-relaxed font-medium">
         Enter your nickname and the room Game PIN to join the session.
       </p>
 
@@ -627,7 +627,7 @@ function PlayerJoinVisual() {
           <span className="block text-[9px] sm:text-[10px] font-bold text-[#191817] uppercase tracking-wider mb-0.5 sm:mb-1">
             GAME PIN
           </span>
-          <div className="w-full bg-[#fcfbf9] border-2 border-[#d8d3ca] rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 text-center font-mono font-bold text-xs sm:text-sm tracking-widest text-[#77736c]">
+          <div className="w-full bg-[#fcfbf9] border-2 border-[#d8d3ca] rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 text-center font-mono font-bold text-xs sm:text-sm tracking-widest text-[#6c6861]">
             E.G.  FAY2A
           </div>
         </div>
@@ -641,7 +641,7 @@ function PlayerJoinVisual() {
         <span>Enter Waiting Room &rarr;</span>
       </button>
 
-      <div className="text-[10px] sm:text-[11px] text-[#77736c] pt-1.5 sm:pt-2 border-t border-[#f0ece1]">
+      <div className="text-[10px] sm:text-[11px] text-[#6c6861] pt-1.5 sm:pt-2 border-t border-[#f0ece1]">
         Hosting a quiz? <span className="text-[#6c4de8] font-bold underline cursor-pointer">Host Dashboard</span>
       </div>
     </div>
@@ -655,7 +655,7 @@ function PlayerWaitVisual() {
         you're in! wait for host to start ✦
       </span>
 
-      <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-widest text-[#77736c] uppercase block mt-1 sm:mt-2">
+      <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-widest text-[#6c6861] uppercase block mt-1 sm:mt-2">
         BABY QUIZ
       </span>
       <h4 className="text-2xl sm:text-3xl font-black text-[#191817] tracking-tight leading-tight my-0.5 sm:my-1">
@@ -670,7 +670,7 @@ function PlayerWaitVisual() {
         <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#f7f5ef] border-2 border-[#191817] shadow-[1.5px_1.5px_0_#191817] sm:shadow-[2px_2px_0_#191817] flex items-center justify-center mx-auto mb-1.5 sm:mb-2">
           <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-[#6c4de8] border-t-transparent rounded-full animate-spin"></div>
         </div>
-        <p className="text-[11px] sm:text-xs text-[#77736c] font-medium">
+        <p className="text-[11px] sm:text-xs text-[#6c6861] font-medium">
           Waiting for the host to launch the quiz...
         </p>
       </div>
@@ -678,7 +678,7 @@ function PlayerWaitVisual() {
       <div className="border-t border-[#e5e0d8] my-2 sm:my-3"></div>
 
       <div className="text-left">
-        <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold text-[#77736c] uppercase mb-1.5 sm:mb-2">
+        <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold text-[#6c6861] uppercase mb-1.5 sm:mb-2">
           <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           <span>PLAYERS IN ROOM (2)</span>
         </div>
@@ -709,10 +709,10 @@ function PlayerPlayVisual() {
         <div className="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
           <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono font-bold">
             <span className="font-black text-[#191817]">QUESTION 3</span>
-            <span className="text-[#77736c]">/ 10</span>
+            <span className="text-[#6c6861]">/ 10</span>
           </div>
 
-          <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#77736c] uppercase hidden sm:inline">
+          <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#6c6861] uppercase hidden sm:inline">
             0 OF 10 ANSWERED
           </span>
 
@@ -824,7 +824,7 @@ function PlayerPlayVisual() {
               key={num}
               type="button"
               onClick={() => playSfx('button')}
-              className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#d8d3ca] text-[9px] sm:text-[10px] font-mono font-bold flex items-center justify-center text-[#77736c] cursor-pointer"
+              className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#d8d3ca] text-[9px] sm:text-[10px] font-mono font-bold flex items-center justify-center text-[#6c6861] cursor-pointer"
             >
               {num}
             </button>
@@ -837,7 +837,7 @@ function PlayerPlayVisual() {
               key={num}
               type="button"
               onClick={() => playSfx('button')}
-              className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#d8d3ca] text-[9px] sm:text-[10px] font-mono font-bold flex items-center justify-center text-[#77736c] cursor-pointer"
+              className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#d8d3ca] text-[9px] sm:text-[10px] font-mono font-bold flex items-center justify-center text-[#6c6861] cursor-pointer"
             >
               {num}
             </button>
@@ -872,35 +872,35 @@ function PlayerResultsVisual() {
         good practice! ✦
       </span>
 
-      <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-widest text-[#77736c] uppercase block mt-0.5 sm:mt-1">
+      <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-widest text-[#6c6861] uppercase block mt-0.5 sm:mt-1">
         BABY QUIZ · RESULTS
       </span>
 
       <div className="font-mono font-black text-4xl sm:text-6xl text-[#6c4de8] tracking-tight my-0.5 sm:my-1">
         0/10
       </div>
-      <p className="text-[11px] sm:text-xs text-[#77736c] font-medium mb-2 sm:mb-3">
+      <p className="text-[11px] sm:text-xs text-[#6c6861] font-medium mb-2 sm:mb-3">
         Nice work, <strong className="text-[#191817]">sunday</strong>! Here is how you did.
       </p>
 
       <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-2 sm:mb-3">
         <div className="bg-white border-2 border-[#191817] rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 shadow-[1.5px_1.5px_0_#191817] sm:shadow-[2px_2px_0_#191817]">
           <div className="text-base sm:text-lg font-mono font-black text-[#191817]">0%</div>
-          <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#77736c] uppercase block">
+          <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#6c6861] uppercase block">
             ACCURACY
           </span>
         </div>
 
         <div className="bg-white border-2 border-[#191817] rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 shadow-[1.5px_1.5px_0_#191817] sm:shadow-[2px_2px_0_#191817]">
           <div className="text-base sm:text-lg font-mono font-black text-[#6c4de8]">1st</div>
-          <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#77736c] uppercase block">
+          <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#6c6861] uppercase block">
             LEADERBOARD
           </span>
         </div>
 
         <div className="bg-white border-2 border-[#191817] rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 shadow-[1.5px_1.5px_0_#191817] sm:shadow-[2px_2px_0_#191817]">
           <div className="text-base sm:text-lg font-mono font-black text-[#00cc05]">0</div>
-          <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#77736c] uppercase block">
+          <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#6c6861] uppercase block">
             CORRECT
           </span>
         </div>
@@ -929,7 +929,7 @@ function PlayerResultsVisual() {
               <span>Incorrect</span>
             </span>
           </div>
-          <div className="text-[10px] sm:text-[11px] text-[#77736c] mb-0.5">
+          <div className="text-[10px] sm:text-[11px] text-[#6c6861] mb-0.5">
             Your answer: <span className="italic">No answer selected</span>
           </div>
           <div className="text-[10px] sm:text-[11px] font-bold text-[#08660a]">
