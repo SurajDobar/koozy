@@ -54,9 +54,9 @@ export default function HostResults({ session }) {
         ) : leaderboard.length === 0 ? (
           <div className="py-12 text-center text-[#77736c]">No participant answers recorded.</div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-h-[410px] overflow-y-auto pr-1">
             <table className="w-full text-left border-collapse">
-              <thead>
+              <thead className="sticky top-0 bg-[#fffdf7] z-10">
                 <tr className="border-b-2 border-[#191817] text-xs font-black uppercase tracking-wider text-[#77736c]">
                   <th className="py-3 px-4 w-16 text-center">Rank</th>
                   <th className="py-3 px-4">Student</th>

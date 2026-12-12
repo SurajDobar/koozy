@@ -46,7 +46,7 @@ export default function ParticipantLobby({ session, participant, onRefreshState 
   };
 
   const handleSelectSpecies = (speciesId) => {
-    playSfx('button');
+    playSfx('choose-answer-pop-button');
     const nextConfig = { species: speciesId, seed: generateRandomSeed() };
     setPfpConfig(nextConfig);
     setJustSaved(false);
@@ -54,7 +54,7 @@ export default function ParticipantLobby({ session, participant, onRefreshState 
   };
 
   const handleRandomizePfp = () => {
-    playSfx('button');
+    playSfx('tick-immersive');
     const nextConfig = {
       species: pfpConfig.species || 'dog',
       seed: generateRandomSeed(),
@@ -65,7 +65,7 @@ export default function ParticipantLobby({ session, participant, onRefreshState 
   };
 
   const handleChangeTrait = (key, value) => {
-    playSfx('button');
+    playSfx('tick-immersive');
     const nextConfig = { ...pfpConfig, [key]: value };
     setPfpConfig(nextConfig);
     setJustSaved(false);
@@ -73,7 +73,7 @@ export default function ParticipantLobby({ session, participant, onRefreshState 
   };
 
   const handleSavePfp = () => {
-    playSfx('button');
+    playSfx('tick-immersive');
     savePfp(pfpConfig);
     setHasSavedPfp(true);
     setJustSaved(true);
@@ -137,7 +137,7 @@ export default function ParticipantLobby({ session, participant, onRefreshState 
             <button
               type="button"
               onClick={() => {
-                playSfx('button');
+                playSfx('tick-immersive');
                 setEditingPfp((prev) => !prev);
               }}
               className="ml-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-white border border-[#191817]/20 hover:border-[#6c4de8] text-[#6c4de8] inline-flex items-center gap-1 cursor-pointer transition-colors"
@@ -184,7 +184,7 @@ export default function ParticipantLobby({ session, participant, onRefreshState 
             <span>Players in Room ({count})</span>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 max-h-[160px] overflow-y-auto p-1">
+          <div className="flex flex-wrap justify-center gap-2 max-h-[200px] overflow-y-auto p-1">
             {participants.map((p) => {
               const isMe = Boolean(participant?.id && p.id === participant.id);
               return (

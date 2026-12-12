@@ -194,7 +194,7 @@ export default function HostLiveDashboard({ session, onEndSuccess, isSettling = 
             <span>Student Status</span>
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[260px] overflow-y-auto p-1">
             {participants.map((p) => (
               <div
                 key={p.id}

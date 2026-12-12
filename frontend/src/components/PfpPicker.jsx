@@ -29,6 +29,7 @@ import {
   PET_PATTERNS,
 } from './animals/traits';
 import { ANIMAL_OPTIONS } from '../utils/avatar';
+import { playSfx } from '../utils/sfx';
 
 const SPECIES_ICONS = {
   dog: Dog,
@@ -78,7 +79,10 @@ export default function PfpPicker({
           )}
           <button
             type="button"
-            onClick={() => setShowTraits((prev) => !prev)}
+            onClick={() => {
+              playSfx('tick-immersive');
+              setShowTraits((prev) => !prev);
+            }}
             className={`w-6 h-6 rounded-lg border inline-flex items-center justify-center cursor-pointer transition-colors ${
               showTraits
                 ? 'bg-[#191817] text-white border-[#191817]'
@@ -160,7 +164,10 @@ export default function PfpPicker({
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setActiveTab(id)}
+                  onClick={() => {
+                    playSfx('tick-immersive');
+                    setActiveTab(id);
+                  }}
                   title={label}
                   aria-label={label}
                   className={`w-7 h-7 rounded-lg border inline-flex items-center justify-center cursor-pointer transition-colors ${

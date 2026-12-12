@@ -953,6 +953,8 @@ def api_join_game(request):
         return Response({"detail": "Game PIN is required."}, status=status.HTTP_400_BAD_REQUEST)
     if not name:
         return Response({"detail": "Nickname is required."}, status=status.HTTP_400_BAD_REQUEST)
+    if len(name) > 18:
+        return Response({"detail": "Nickname must be 18 characters or fewer."}, status=status.HTTP_400_BAD_REQUEST)
 
     ls = LiveSession.objects.filter(game_pin=pin).first()
     if ls is None:

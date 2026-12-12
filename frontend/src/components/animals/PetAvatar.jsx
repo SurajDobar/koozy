@@ -191,7 +191,27 @@ function PetEyes({ style }) {
       </g>
     );
   }
-  // default / wide
+  if (style === "cool") {
+    return (
+      <g>
+        <path d="M82,102 L106,105" stroke={INK} strokeWidth={STROKE} strokeLinecap="round" />
+        <path d="M134,105 L158,102" stroke={INK} strokeWidth={STROKE} strokeLinecap="round" />
+        <path d="M84,106 A10,8 0 0,0 104,106 Z" fill={INK} />
+        <path d="M136,106 A10,8 0 0,0 156,106 Z" fill={INK} />
+      </g>
+    );
+  }
+  if (style === "wide") {
+    return (
+      <g>
+        <circle cx="94" cy="107" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" />
+        <circle cx="94" cy="107" r="4.5" fill={INK} />
+        <circle cx="146" cy="107" r="11" fill="#FFFFFF" stroke={INK} strokeWidth="2.4" />
+        <circle cx="146" cy="107" r="4.5" fill={INK} />
+      </g>
+    );
+  }
+  // default
   return (
     <g>
       <circle cx="94" cy="108" r="8.5" fill={INK} />
@@ -214,15 +234,27 @@ function PetFaceDetails({ species, mouthStyle }) {
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
-        {/* Cat 'w' mouth */}
-        <path
-          d="M108,136 Q114,143 120,135 Q126,143 132,136"
-          fill="none"
-          stroke={INK}
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        {/* Cat mouth */}
+        {mouthStyle === "surprised" ? (
+          <ellipse cx="120" cy="142" rx="5.5" ry="7" fill={INK} />
+        ) : mouthStyle === "smirk" ? (
+          <path
+            d="M110,138 Q123,142 133,134"
+            fill="none"
+            stroke={INK}
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+        ) : (
+          <path
+            d="M108,136 Q114,143 120,135 Q126,143 132,136"
+            fill="none"
+            stroke={INK}
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
         {/* Whiskers */}
         <g stroke={INK} strokeWidth="2.2" strokeLinecap="round" opacity="0.75">
           <line x1="52" y1="122" x2="78" y2="126" />
@@ -239,14 +271,26 @@ function PetFaceDetails({ species, mouthStyle }) {
     <g>
       <ellipse cx="120" cy="127" rx="10" ry="7" fill={INK} />
       <ellipse cx="117" cy="125" rx="3" ry="1.8" fill="#FFFFFF" opacity="0.5" />
-      <path
-        d="M108,140 Q114,146 120,138 Q126,146 132,140"
-        fill="none"
-        stroke={INK}
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {mouthStyle === "surprised" ? (
+        <ellipse cx="120" cy="145" rx="6" ry="7.5" fill={INK} />
+      ) : mouthStyle === "smirk" ? (
+        <path
+          d="M110,141 Q123,145 133,137"
+          fill="none"
+          stroke={INK}
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+      ) : (
+        <path
+          d="M108,140 Q114,146 120,138 Q126,146 132,140"
+          fill="none"
+          stroke={INK}
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
       {(mouthStyle === "tongue" || mouthStyle === "grin") && (
         <path
           d="M114,143 L114,154 C114,159 126,159 126,154 L126,143 Z"

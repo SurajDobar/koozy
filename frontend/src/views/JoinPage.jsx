@@ -43,14 +43,14 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
   }, []);
 
   const handleSelectSpecies = (speciesId) => {
-    playSfx('button');
+    playSfx('choose-answer-pop-button');
     setPfpConfig({ species: speciesId, seed: generateRandomSeed() });
     setHasCustomizedPfp(true);
     setJustSaved(false);
   };
 
   const handleRandomizePfp = () => {
-    playSfx('button');
+    playSfx('tick-immersive');
     setPfpConfig((prev) => ({
       species: prev.species || 'dog',
       seed: generateRandomSeed(),
@@ -60,14 +60,14 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
   };
 
   const handleChangeTrait = (key, value) => {
-    playSfx('button');
+    playSfx('tick-immersive');
     setPfpConfig((prev) => ({ ...prev, [key]: value }));
     setHasCustomizedPfp(true);
     setJustSaved(false);
   };
 
   const handleSavePfp = () => {
-    playSfx('button');
+    playSfx('tick-immersive');
     savePfp(pfpConfig);
     setHasSavedPfp(true);
     setHasCustomizedPfp(true);
@@ -79,6 +79,11 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
     playSfx('button');
     if (!name.trim()) {
       setError('Please enter your nickname');
+      playSfx('error');
+      return;
+    }
+    if (name.trim().length > 18) {
+      setError('Nickname must be 18 characters or fewer');
       playSfx('error');
       return;
     }
@@ -168,15 +173,21 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
 
             {/* 1. NICKNAME FIRST (Per spec section 6) */}
             <div>
-              <label htmlFor="join-nickname-input" className="block text-xs font-bold uppercase tracking-wider text-[#77736c] mb-1.5">
-                Your Nickname
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="join-nickname-input" className="block text-xs font-bold uppercase tracking-wider text-[#77736c]">
+                  Your Nickname
+                </label>
+                <span className="text-[11px] font-semibold text-[#77736c]">
+                  {name.length}/18
+                </span>
+              </div>
               <input
                 id="join-nickname-input"
                 type="text"
+                maxLength={18}
                 placeholder="e.g. Sam"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => setName(e.target.value.slice(0, 18))}
                 autoFocus
                 className="w-full px-4 py-3 bg-white border-2 border-[#d8d3ca] focus:border-[#6c4de8] rounded-xl text-base font-semibold outline-none transition-colors"
               />
