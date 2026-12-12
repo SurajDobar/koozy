@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Clock, Users, CheckCircle2, Square, UserCheck, AlertTriangle } from 'lucide-react';
 import { endQuiz, admitParticipant } from '../utils/api';
+import AnimalAvatar from './animals';
+import { resolveParticipantAvatar } from '../utils/avatar';
 import { playSfx } from '../utils/sfx';
 
 function formatTime(seconds) {
@@ -166,8 +168,11 @@ export default function HostLiveDashboard({ session, onEndSuccess, isSettling = 
               {pendingParticipants.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center gap-2 px-3 py-1.5 bg-white border border-[#856404] rounded-xl text-xs font-bold"
+                  className="flex items-center gap-2 pl-1.5 pr-3 py-1.5 bg-white border border-[#856404] rounded-xl text-xs font-bold"
                 >
+                  <div className="rounded-[44%_56%_65%_35%/48%_42%_58%_52%] overflow-hidden border border-[#191817]/25 bg-white shrink-0">
+                    <AnimalAvatar {...resolveParticipantAvatar(p)} size={32} />
+                  </div>
                   <span>{p.display_name}</span>
                   <button
                     onClick={() => handleAdmit(p.id)}
@@ -193,13 +198,18 @@ export default function HostLiveDashboard({ session, onEndSuccess, isSettling = 
             {participants.map((p) => (
               <div
                 key={p.id}
-                className={`p-3.5 rounded-xl border-2 flex items-center justify-between text-sm transition-all ${
+                className={`p-3 rounded-xl border-2 flex items-center justify-between gap-2 text-sm transition-all ${
                   p.has_submitted
                     ? 'bg-[#e6ffe6] border-[#00ff04] text-[#08660a] shadow-xs'
                     : 'bg-white border-[#d8d3ca] text-[#191817]'
                 }`}
               >
-                <span className="font-semibold truncate mr-2">{p.display_name}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="rounded-[44%_56%_65%_35%/48%_42%_58%_52%] overflow-hidden border border-[#191817]/25 bg-white shrink-0">
+                    <AnimalAvatar {...resolveParticipantAvatar(p)} size={40} />
+                  </div>
+                  <span className="font-semibold truncate">{p.display_name}</span>
+                </div>
                 {p.has_submitted ? (
                   <CheckCircle2 size={16} className="text-[#00cc05] shrink-0" />
                 ) : (

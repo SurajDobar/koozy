@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Trophy, CheckCircle2, XCircle, ChevronDown, ChevronUp, ArrowRight, RotateCcw } from 'lucide-react';
 import { fetchParticipantResult, submitQuizAnswers } from '../utils/api';
+import AnimalAvatar from './animals';
+import { resolveParticipantAvatar } from '../utils/avatar';
 import { playSfx } from '../utils/sfx';
 
 export default function ParticipantResults({ session, participant }) {
@@ -81,9 +83,14 @@ export default function ParticipantResults({ session, participant }) {
           {correctCount}/{totalQuestions}
         </h1>
 
-        <p className="text-sm text-[#77736c] mb-8 font-medium">
-          Nice work, <span className="font-bold text-[#191817]">{participant?.display_name}</span>! Here is how you did.
-        </p>
+        <div className="flex items-center justify-center gap-2.5 text-sm text-[#77736c] mb-8 font-medium">
+          <div className="rounded-[44%_56%_65%_35%/48%_42%_58%_52%] overflow-hidden border border-[#191817]/25 bg-white shrink-0">
+            <AnimalAvatar {...resolveParticipantAvatar(participant)} size={44} />
+          </div>
+          <p>
+            Nice work, <span className="font-bold text-[#191817]">{participant?.display_name}</span>! Here is how you did.
+          </p>
+        </div>
 
         {/* 3 Stats Grid */}
         <div className="grid grid-cols-3 gap-3 mb-8">

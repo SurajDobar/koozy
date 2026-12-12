@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
-import { Gamepad2, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Gamepad2, ArrowLeft } from 'lucide-react';
 import { joinGame, setParticipantToken } from '../utils/api';
 import UserProfileBadge from '../components/UserProfileBadge';
+import PfpPicker from '../components/PfpPicker';
+import {
+  ANIMAL_OPTIONS,
+  generateRandomSeed,
+  getSavedPfp,
+  savePfp,
+} from '../utils/avatar';
 import { playSfx } from '../utils/sfx';
 import { trackPlayerJoined } from '../utils/analytics';
 
@@ -19,6 +26,53 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [pfpConfig, setPfpConfig] = useState(() => ({
+    species: 'dog',
+    seed: generateRandomSeed(),
+  }));
+  const [hasSavedPfp, setHasSavedPfp] = useState(false);
+  const [hasCustomizedPfp, setHasCustomizedPfp] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
+
+  useEffect(() => {
+    const saved = getSavedPfp();
+    if (saved) {
+      setPfpConfig(saved);
+      setHasSavedPfp(true);
+    }
+  }, []);
+
+  const handleSelectSpecies = (speciesId) => {
+    playSfx('button');
+    setPfpConfig({ species: speciesId, seed: generateRandomSeed() });
+    setHasCustomizedPfp(true);
+    setJustSaved(false);
+  };
+
+  const handleRandomizePfp = () => {
+    playSfx('button');
+    setPfpConfig((prev) => ({
+      species: prev.species || 'dog',
+      seed: generateRandomSeed(),
+    }));
+    setHasCustomizedPfp(true);
+    setJustSaved(false);
+  };
+
+  const handleChangeTrait = (key, value) => {
+    playSfx('button');
+    setPfpConfig((prev) => ({ ...prev, [key]: value }));
+    setHasCustomizedPfp(true);
+    setJustSaved(false);
+  };
+
+  const handleSavePfp = () => {
+    playSfx('button');
+    savePfp(pfpConfig);
+    setHasSavedPfp(true);
+    setHasCustomizedPfp(true);
+    setJustSaved(true);
+  };
 
   const handleJoin = async (e) => {
     e.preventDefault();
@@ -39,7 +93,14 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
     const cleanPin = pin.trim().toUpperCase();
 
     try {
-      const res = await joinGame(cleanPin, name.trim());
+      const avatarToSend =
+        hasCustomizedPfp || hasSavedPfp
+          ? pfpConfig
+          : {
+              species: ANIMAL_OPTIONS[Math.floor(Math.random() * ANIMAL_OPTIONS.length)].id,
+              seed: generateRandomSeed(),
+            };
+      const res = await joinGame(cleanPin, name.trim(), avatarToSend);
       trackPlayerJoined(cleanPin, res.join_token);
       playSfx('koozy-connect');
       setParticipantToken(res.join_token, cleanPin);
@@ -94,6 +155,17 @@ export default function JoinPage({ initialPin = '', onJoinSuccess = null }) {
           </p>
 
           <form onSubmit={handleJoin} className="space-y-4 text-left">
+            {/* 0. PFP SELECTOR */}
+            <PfpPicker
+              pfpConfig={pfpConfig}
+              onChangeTrait={handleChangeTrait}
+              onSelectSpecies={handleSelectSpecies}
+              onRandomize={handleRandomizePfp}
+              onSave={handleSavePfp}
+              hasSavedPfp={hasSavedPfp}
+              justSaved={justSaved}
+            />
+
             {/* 1. NICKNAME FIRST (Per spec section 6) */}
             <div>
               <label htmlFor="join-nickname-input" className="block text-xs font-bold uppercase tracking-wider text-[#77736c] mb-1.5">

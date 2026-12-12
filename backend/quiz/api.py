@@ -103,7 +103,7 @@ def _leaderboard_data(live_session):
     participants = list(
         live_session.participants.filter(is_kicked=False, is_admitted=True)
         .order_by("-score", "joined_at")
-        .values("id", "display_name", "score", "submitted_at")
+        .values("id", "display_name", "score", "submitted_at", "avatar")
     )
     for rank, p in enumerate(participants, start=1):
         p["rank"] = rank
@@ -164,6 +164,7 @@ def session_state(request, game_pin):
         participant_data = {
             "id": participant.id,
             "display_name": participant.display_name,
+            "avatar": participant.avatar,
             "score": score_to_show,
             "is_kicked": participant.is_kicked,
             "is_admitted": getattr(participant, "is_admitted", True),
@@ -222,7 +223,7 @@ def session_state(request, game_pin):
     admitted_participants = list(
         ls.participants.filter(is_kicked=False, is_admitted=True)
         .order_by("joined_at")
-        .values("id", "display_name", "submitted_at")
+        .values("id", "display_name", "submitted_at", "avatar")
     )
     for p in admitted_participants:
         p["has_submitted"] = bool(p.get("submitted_at"))
@@ -231,7 +232,7 @@ def session_state(request, game_pin):
     pending_participants = list(
         ls.participants.filter(is_kicked=False, is_admitted=False)
         .order_by("joined_at")
-        .values("id", "display_name")
+        .values("id", "display_name", "avatar")
     )
 
     return Response(
@@ -915,11 +916,38 @@ def api_create_live_session(request, quiz_id):
     }, status=status.HTTP_201_CREATED)
 
 
+_ALLOWED_AVATAR_KEYS = {
+    "species",
+    "seed",
+    "fur",
+    "pattern",
+    "expression",
+    "glasses",
+    "headwear",
+    "collarType",
+    "collarColor",
+    "bgColor",
+    "bgPattern",
+    "renderStyle",
+}
+
+
+def _sanitize_avatar(raw):
+    if not isinstance(raw, dict):
+        return {}
+    return {
+        k: v[:64]
+        for k, v in raw.items()
+        if k in _ALLOWED_AVATAR_KEYS and isinstance(v, str) and v
+    }
+
+
 @api_view(["POST"])
 def api_join_game(request):
     """Participant join endpoint — public guest-based."""
     pin = (request.data.get("game_pin") or "").upper().strip()
     name = (request.data.get("display_name") or "").strip()
+    avatar = _sanitize_avatar(request.data.get("avatar"))
 
     if not pin:
         return Response({"detail": "Game PIN is required."}, status=status.HTTP_400_BAD_REQUEST)
@@ -954,7 +982,11 @@ def api_join_game(request):
                 # do not let the old token block them; treat as a fresh join attempt.
                 existing = None
             elif existing.display_name.lower() == name.lower():
-                # Legitimate participant reconnecting with their own display name
+                # Legitimate participant reconnecting or updating their avatar
+                if avatar and existing.avatar != avatar:
+                    existing.avatar = avatar
+                    existing.save(update_fields=["avatar"])
+                    publish_lobby_state(ls)
                 res = Response({
                     "join_token": existing.join_token,
                     "game_pin": ls.game_pin,
@@ -979,7 +1011,11 @@ def api_join_game(request):
                         status=status.HTTP_403_FORBIDDEN,
                     )
                 existing.display_name = name
-                existing.save(update_fields=["display_name"])
+                update_fields = ["display_name"]
+                if avatar and existing.avatar != avatar:
+                    existing.avatar = avatar
+                    update_fields.append("avatar")
+                existing.save(update_fields=update_fields)
                 publish_lobby_state(ls)
                 res = Response({
                     "join_token": existing.join_token,
@@ -1017,6 +1053,7 @@ def api_join_game(request):
         display_name=name,
         join_token=secrets.token_hex(20),
         is_admitted=is_admitted,
+        avatar=avatar,
     )
     publish_lobby_state(ls)
 

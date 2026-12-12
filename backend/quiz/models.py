@@ -223,6 +223,7 @@ class Participant(models.Model):
     is_kicked = models.BooleanField(default=False)
     is_admitted = models.BooleanField(default=True)
     submitted_at = models.DateTimeField(null=True, blank=True)
+    avatar = models.JSONField(default=dict, blank=True)
 
     class Meta:
         constraints = [

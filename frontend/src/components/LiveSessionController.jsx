@@ -284,7 +284,7 @@ export default function LiveSessionController({ pin, isHost, config = {} }) {
           status === 'COMPLETED' && hasSubmitted ? (
             <ParticipantResults session={session} participant={participant} />
           ) : status === 'WAITING' || isPendingAdmission ? (
-            <ParticipantLobby session={session} participant={participant} />
+            <ParticipantLobby session={session} participant={participant} onRefreshState={loadState} />
           ) : hasSubmitted ? (
             <ParticipantSubmittedWaiting session={session} participant={participant} />
           ) : (

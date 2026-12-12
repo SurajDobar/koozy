@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Users, Play, Copy, Check, Clock, UserCheck, AlertCircle } from 'lucide-react';
+import { Users, Play, Copy, Check, Clock, UserCheck } from 'lucide-react';
 import { kickParticipant, admitParticipant, startQuiz } from '../utils/api';
+import AnimalAvatar from './animals';
+import { resolveParticipantAvatar } from '../utils/avatar';
 import { playSfx } from '../utils/sfx';
 
 export default function HostLobby({ session, onStartSuccess }) {
@@ -114,8 +116,11 @@ export default function HostLobby({ session, onStartSuccess }) {
               participants.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center gap-2 px-3.5 py-2 bg-white border-2 border-[#191817] rounded-xl shadow-[2.5px_2.5px_0_#191817] text-sm font-bold text-[#191817] animate-fadeIn"
+                  className="flex items-center gap-2 pl-1.5 pr-3 py-1.5 bg-white border-2 border-[#191817] rounded-xl shadow-[2.5px_2.5px_0_#191817] text-sm font-bold text-[#191817] animate-fadeIn"
                 >
+                  <div className="rounded-[44%_56%_65%_35%/48%_42%_58%_52%] overflow-hidden border border-[#191817]/25 bg-white shrink-0">
+                    <AnimalAvatar {...resolveParticipantAvatar(p)} size={40} />
+                  </div>
                   <span>{p.display_name}</span>
                   <button
                     onClick={() => handleKick(p.id, p.display_name)}

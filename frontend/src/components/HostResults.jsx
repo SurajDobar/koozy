@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Trophy, Medal, ArrowRight, RotateCcw, Award } from 'lucide-react';
+import { Trophy, ArrowRight } from 'lucide-react';
 import { fetchHostResult } from '../utils/api';
+import AnimalAvatar from './animals';
+import { resolveParticipantAvatar } from '../utils/avatar';
 import { playSfx } from '../utils/sfx';
 
 export default function HostResults({ session }) {
@@ -79,24 +81,27 @@ export default function HostResults({ session }) {
                       }`}
                     >
                       <td className="py-4 px-4 text-center">
-                        {isTop1 ? (
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#fde047] text-[#854d0e] border-1.5 border-[#eab308] font-black text-sm shadow-xs">
-                            🥇
-                          </span>
-                        ) : isTop2 ? (
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#e2e8f0] text-[#334155] border-1.5 border-[#cbd5e1] font-black text-sm shadow-xs">
-                            🥈
-                          </span>
-                        ) : isTop3 ? (
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#fed7aa] text-[#9a3412] border-1.5 border-[#fdba74] font-black text-sm shadow-xs">
-                            🥉
-                          </span>
-                        ) : (
-                          <span className="font-bold text-[#77736c] text-sm">{rank}</span>
-                        )}
+                        <span
+                          className={`inline-flex items-center justify-center w-8 h-8 rounded-full font-black text-xs border ${
+                            isTop1
+                              ? 'bg-[#fde047] text-[#854d0e] border-[#eab308]'
+                              : isTop2
+                              ? 'bg-[#e2e8f0] text-[#334155] border-[#cbd5e1]'
+                              : isTop3
+                              ? 'bg-[#fed7aa] text-[#9a3412] border-[#fdba74]'
+                              : 'bg-white text-[#77736c] border-[#d8d3ca]'
+                          }`}
+                        >
+                          #{rank}
+                        </span>
                       </td>
                       <td className="py-4 px-4 font-bold text-[#191817] text-base">
-                        {player.display_name}
+                        <div className="flex items-center gap-3">
+                          <div className="rounded-[44%_56%_65%_35%/48%_42%_58%_52%] overflow-hidden border border-[#191817]/25 bg-white shrink-0">
+                            <AnimalAvatar {...resolveParticipantAvatar(player)} size={44} />
+                          </div>
+                          <span>{player.display_name}</span>
+                        </div>
                       </td>
                       <td className="py-4 px-4 text-right font-mono font-black text-[#6c4de8] text-base">
                         {player.score.toLocaleString()}

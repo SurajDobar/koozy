@@ -196,7 +196,7 @@ export async function createLiveSession(quizId) {
   return res.json();
 }
 
-export async function joinGame(gamePin, displayName) {
+export async function joinGame(gamePin, displayName, avatar = null, joinToken = null) {
   const headers = {
     'Content-Type': 'application/json',
   };
@@ -212,7 +212,12 @@ export async function joinGame(gamePin, displayName) {
   const res = await fetch(`/api/join/`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ game_pin: gamePin, display_name: displayName }),
+    body: JSON.stringify({
+      game_pin: gamePin,
+      display_name: displayName,
+      ...(avatar ? { avatar } : {}),
+      ...(joinToken ? { join_token: joinToken } : {}),
+    }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

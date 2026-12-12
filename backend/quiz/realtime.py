@@ -24,7 +24,7 @@ def lobby_group_name(live_session_id):
 def lobby_state(live_session):
     admitted = list(
         live_session.participants.filter(is_kicked=False, is_admitted=True).values(
-            "id", "display_name", "submitted_at"
+            "id", "display_name", "submitted_at", "avatar"
         )
     )
     for p in admitted:
@@ -34,7 +34,7 @@ def lobby_state(live_session):
 
     pending = list(
         live_session.participants.filter(is_kicked=False, is_admitted=False).values(
-            "id", "display_name"
+            "id", "display_name", "avatar"
         )
     )
 
@@ -57,7 +57,7 @@ def _leaderboard_payload(live_session):
     participants = list(
         live_session.participants.filter(is_kicked=False, is_admitted=True)
         .order_by("-score", "joined_at")
-        .values("id", "display_name", "score", "submitted_at")
+        .values("id", "display_name", "score", "submitted_at", "avatar")
     )
     for rank, p in enumerate(participants, start=1):
         p["rank"] = rank
