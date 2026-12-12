@@ -193,6 +193,32 @@ export async function preloadAudio() {
   }
 }
 
+const SFX_MUTE_STORAGE_KEY = 'koozy_sfx_muted';
+
+export function isSfxMuted() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(SFX_MUTE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setSfxMuted(muted) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SFX_MUTE_STORAGE_KEY, muted ? 'true' : 'false');
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function toggleSfxMute() {
+  const next = !isSfxMuted();
+  setSfxMuted(next);
+  return next;
+}
+
 /**
  * Play a sound effect by name or filename.
  * @param {string} soundName - e.g. 'backward-swish', 'choose-answer-pop-button', 'koozy-button', etc.
@@ -200,6 +226,7 @@ export async function preloadAudio() {
  */
 export function playSfx(soundName, { volume = 1.0, rate = 1.0 } = {}) {
   if (typeof window === 'undefined') return;
+  if (isSfxMuted()) return;
 
   const url = SOUND_FILES[soundName] || SOUND_FILES[soundName.toLowerCase()] || soundName;
   if (!url) return;

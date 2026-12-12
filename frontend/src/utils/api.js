@@ -63,8 +63,14 @@ export async function submitQuizAnswers(pin, answers) {
   return res.json();
 }
 
-export async function startQuiz(pin, totalTimeLimit) {
-  const body = totalTimeLimit && Number(totalTimeLimit) > 0 ? { total_time_limit: Number(totalTimeLimit) } : {};
+export async function startQuiz(pin, totalTimeLimit, { shuffleQuestions = false, shuffleOptions = false } = {}) {
+  const body = {
+    shuffle_questions: Boolean(shuffleQuestions),
+    shuffle_options: Boolean(shuffleOptions),
+  };
+  if (totalTimeLimit && Number(totalTimeLimit) > 0) {
+    body.total_time_limit = Number(totalTimeLimit);
+  }
   const res = await fetch(`/api/sessions/${pin}/start/`, {
     method: 'POST',
     headers: getHeaders(pin),

@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Clock, Send, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2, HelpCircle, Loader2 } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { Clock, Send, ChevronLeft, ChevronRight, AlertCircle, CheckCircle2, HelpCircle, Loader2, Volume2, VolumeX } from 'lucide-react';
 import { submitQuizAnswers } from '../utils/api';
-import { playSfx } from '../utils/sfx';
+import { playSfx, isSfxMuted, toggleSfxMute } from '../utils/sfx';
 
 const OPTION_THEMES = {
   a: {
@@ -60,10 +60,30 @@ function formatTime(seconds) {
   return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 }
 
+function seededShuffle(items, seedInput) {
+  const arr = [...items];
+  let seed = 0;
+  const str = String(seedInput || 'koozy');
+  for (let i = 0; i < str.length; i++) {
+    seed = (seed * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  for (let i = arr.length - 1; i > 0; i--) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export default function ParticipantQuiz({ session, participant, onSubmitSuccess }) {
   const pin = session.game_pin;
-  const questions = session.questions || [];
+  const rawQuestions = session.questions || [];
+  const questions = useMemo(() => {
+    if (!session.shuffle_questions) return rawQuestions;
+    return seededShuffle(rawQuestions, `${pin}-${participant?.id || 'guest'}-q`);
+  }, [rawQuestions, session.shuffle_questions, pin, participant?.id]);
   const totalQuestions = questions.length;
+  const [sfxMuted, setSfxMuted] = useState(() => isSfxMuted());
 
   // Answer draft in sessionStorage
   const draftKey = `koozy_draft_${pin}_${participant?.id || 'guest'}`;
@@ -222,8 +242,22 @@ export default function ParticipantQuiz({ session, participant, onSubmitSuccess 
           </div>
         </div>
 
-        {/* Global Timer + Submit Quick Action */}
+        {/* Global Timer + Sound Toggle + Submit Quick Action */}
         <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              const next = toggleSfxMute();
+              setSfxMuted(next);
+              if (!next) playSfx('tick-immersive');
+            }}
+            className="p-2.5 rounded-xl bg-white border-2 border-[#191817] text-[#191817] hover:bg-[#eeeafd] hover:text-[#6c4de8] shadow-[2px_2px_0_#191817] transition-all cursor-pointer"
+            title={sfxMuted ? 'Unmute Sound Effects' : 'Mute Sound Effects'}
+            aria-label={sfxMuted ? 'Unmute Sound Effects' : 'Mute Sound Effects'}
+          >
+            {sfxMuted ? <VolumeX size={18} className="text-[#77736c]" /> : <Volume2 size={18} className="text-[#6c4de8]" />}
+          </button>
+
           <div
             className={`flex items-center gap-2 px-4 py-2 rounded-xl border-2 transition-all ${
               isTimeLow
@@ -268,7 +302,10 @@ export default function ParticipantQuiz({ session, participant, onSubmitSuccess 
 
         {/* 4 Answer Choice Buttons (Permanent A/B/C/D Colors - Spec Section 13) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {['a', 'b', 'c', 'd'].map((key) => {
+          {(session.shuffle_options
+            ? seededShuffle(['a', 'b', 'c', 'd'], `${pin}-${participant?.id || 'guest'}-${currentQ.id}`)
+            : ['a', 'b', 'c', 'd']
+          ).map((key) => {
             const optText = currentQ[`option_${key}`];
             if (!optText && key !== 'a' && key !== 'b') return null; // Skip optional empty C/D if any
 

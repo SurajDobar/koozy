@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Users, Play, Copy, Check, Clock, UserCheck } from 'lucide-react';
+import { Users, Play, Copy, Check, Clock, UserCheck, QrCode, Shuffle, Link2 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { kickParticipant, admitParticipant, startQuiz } from '../utils/api';
 import AnimalAvatar from './animals';
 import { resolveParticipantAvatar } from '../utils/avatar';
@@ -8,8 +9,11 @@ import { playSfx } from '../utils/sfx';
 export default function HostLobby({ session, onStartSuccess }) {
   const [starting, setStarting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [error, setError] = useState('');
   const [admittingId, setAdmittingId] = useState(null);
+  const [shuffleQuestions, setShuffleQuestions] = useState(false);
+  const [shuffleOptions, setShuffleOptions] = useState(false);
 
   // Initial timer state parsed from session total_time_limit (default 300s = 5m)
   const initialSeconds = session.total_time_limit || 300;
@@ -26,6 +30,14 @@ export default function HostLobby({ session, onStartSuccess }) {
     navigator.clipboard.writeText(session.game_pin);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleCopyLink = () => {
+    playSfx('tick-immersive');
+    const joinUrl = `${window.location.origin}/join/?pin=${session.game_pin}`;
+    navigator.clipboard.writeText(joinUrl);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
   };
 
   const handleKick = async (id, name) => {
@@ -64,7 +76,10 @@ export default function HostLobby({ session, onStartSuccess }) {
     setError('');
     playSfx('button');
     try {
-      const res = await startQuiz(session.game_pin, totalSeconds);
+      const res = await startQuiz(session.game_pin, totalSeconds, {
+        shuffleQuestions,
+        shuffleOptions,
+      });
       playSfx('success');
       if (onStartSuccess) onStartSuccess(res);
     } catch (err) {
@@ -75,35 +90,64 @@ export default function HostLobby({ session, onStartSuccess }) {
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-6 md:p-10 text-center">
-      <div className="inline-block font-hand text-3xl text-[#6c4de8] -rotate-2 mb-2 select-none">
+    <div className="max-w-3xl mx-auto p-4 md:p-6 text-center">
+      <div className="inline-block font-hand text-2xl md:text-3xl text-[#6c4de8] -rotate-2 mb-1.5 select-none">
         tell everyone the PIN ✦
       </div>
 
-      <div className="kz-card p-8 md:p-12 mb-8 relative overflow-hidden bg-[#fffdf7] border-2 border-[#191817] shadow-[4px_4px_0_#191817]">
-        <p className="text-xs uppercase font-bold tracking-widest text-[#77736c] mb-1">
+      <div className="kz-card p-5 md:p-8 mb-4 relative overflow-hidden bg-[#fffdf7] border-2 border-[#191817] shadow-[4px_4px_0_#191817]">
+        <p className="text-xs uppercase font-bold tracking-widest text-[#77736c] mb-2">
           {session.quiz_title || 'Live Quiz'}
         </p>
 
-        <div className="flex items-center justify-center gap-3 my-3">
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-mono font-black tracking-widest text-[#191817] select-all">
-            {session.game_pin}
-          </h1>
-          <button
-            onClick={handleCopyPin}
-            className="p-3.5 bg-white hover:bg-[#eeeafd] text-[#191817] hover:text-[#6c4de8] rounded-2xl border-2 border-[#191817] shadow-[2px_2px_0_#191817] transition-all cursor-pointer"
-            title="Copy Game PIN"
-          >
-            {copied ? <Check size={22} className="text-[#00cc05]" /> : <Copy size={22} />}
-          </button>
+        {/* PIN + QR Code side-by-side to keep lobby compact */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-5 my-1">
+          <div className="flex flex-col items-center">
+            <div className="flex items-center justify-center gap-2.5">
+              <h1 className="text-5xl md:text-7xl font-mono font-black tracking-widest text-[#191817] select-all">
+                {session.game_pin}
+              </h1>
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={handleCopyPin}
+                  className="p-2.5 bg-white hover:bg-[#eeeafd] text-[#191817] hover:text-[#6c4de8] rounded-xl border-2 border-[#191817] shadow-[2px_2px_0_#191817] transition-all cursor-pointer"
+                  title="Copy Game PIN"
+                  aria-label="Copy Game PIN"
+                >
+                  {copied ? <Check size={18} className="text-[#00cc05]" /> : <Copy size={18} />}
+                </button>
+                <button
+                  onClick={handleCopyLink}
+                  className="p-2.5 bg-white hover:bg-[#eeeafd] text-[#191817] hover:text-[#6c4de8] rounded-xl border-2 border-[#191817] shadow-[2px_2px_0_#191817] transition-all cursor-pointer"
+                  title="Copy Join Link"
+                  aria-label="Copy Join Link"
+                >
+                  {copiedLink ? <Check size={18} className="text-[#00cc05]" /> : <Link2 size={18} />}
+                </button>
+              </div>
+            </div>
+            <p className="text-[#77736c] text-xs md:text-sm font-medium mt-1.5">
+              Join at <span className="font-bold text-[#191817] underline decoration-[#6c4de8] decoration-2">{window.location.host}/join/</span>
+            </p>
+          </div>
+
+          <div className="p-3 bg-white rounded-2xl border-2 border-[#191817] shadow-[3px_3px_0_#191817] inline-flex flex-col items-center gap-1.5 shrink-0">
+            <QRCodeSVG
+              value={`${window.location.origin}/join/?pin=${session.game_pin}`}
+              size={136}
+              bgColor="#ffffff"
+              fgColor="#191817"
+              level="M"
+            />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#77736c]">
+              <QrCode size={12} className="text-[#6c4de8]" />
+              Scan to join
+            </span>
+          </div>
         </div>
 
-        <p className="text-[#77736c] text-sm md:text-base font-medium">
-          Participants join at <span className="font-bold text-[#191817] underline decoration-[#6c4de8] decoration-2">{window.location.host}/join/</span>
-        </p>
-
         {/* Admitted Participant Roster */}
-        <div className="mt-8 pt-8 border-t border-[#d8d3ca]">
+        <div className="mt-4 pt-4 border-t border-[#d8d3ca]">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Users size={18} className="text-[#6c4de8]" />
             <span className="font-bold text-sm text-[#191817]">
@@ -225,6 +269,40 @@ export default function HostLobby({ session, onStartSuccess }) {
                 className="w-16 py-1.5 text-center font-mono font-extrabold text-xl bg-[#f7f5ef] border border-[#d8d3ca] rounded-lg focus:border-[#6c4de8] outline-none"
               />
             </div>
+          </div>
+
+          {/* Shuffle Options */}
+          <div className="mt-4 pt-4 border-t border-[#ebe7df] flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                playSfx('tick-immersive');
+                setShuffleQuestions((prev) => !prev);
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border-2 transition-all inline-flex items-center gap-1.5 cursor-pointer ${
+                shuffleQuestions
+                  ? 'bg-[#eeeafd] border-[#6c4de8] text-[#6c4de8] shadow-[2px_2px_0_#6c4de8]'
+                  : 'bg-[#f7f5ef] border-[#d8d3ca] text-[#77736c] hover:border-[#191817] hover:text-[#191817]'
+              }`}
+            >
+              <Shuffle size={13} />
+              <span>Shuffle Questions</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playSfx('tick-immersive');
+                setShuffleOptions((prev) => !prev);
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border-2 transition-all inline-flex items-center gap-1.5 cursor-pointer ${
+                shuffleOptions
+                  ? 'bg-[#eeeafd] border-[#6c4de8] text-[#6c4de8] shadow-[2px_2px_0_#6c4de8]'
+                  : 'bg-[#f7f5ef] border-[#d8d3ca] text-[#77736c] hover:border-[#191817] hover:text-[#191817]'
+              }`}
+            >
+              <Shuffle size={13} />
+              <span>Shuffle Options</span>
+            </button>
           </div>
         </div>
 

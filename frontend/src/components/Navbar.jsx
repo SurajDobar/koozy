@@ -13,7 +13,7 @@ export default function Navbar({ title, pin, isHost, participantName, isReconnec
           Koozy
         </a>
         {pin && (
-          <span className="bg-[#eeeafd] text-[#6c4de8] font-bold text-xs px-2.5 py-1 rounded-lg border border-[#c9bfff] tracking-wider uppercase">
+          <span className="hidden sm:inline-block bg-[#eeeafd] text-[#6c4de8] font-bold text-xs px-2.5 py-1 rounded-lg border border-[#c9bfff] tracking-wider uppercase">
             PIN: {pin}
           </span>
         )}

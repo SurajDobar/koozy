@@ -125,6 +125,8 @@ class LiveSession(models.Model):
     ended_at = models.DateTimeField(null=True, blank=True)
     current_question_closed = models.BooleanField(default=False)
     bg_music_track = models.CharField(max_length=50, blank=True, default="")
+    shuffle_questions = models.BooleanField(default=False)
+    shuffle_options = models.BooleanField(default=False)
 
     class Meta:
         constraints = [

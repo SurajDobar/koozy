@@ -247,6 +247,8 @@ def session_state(request, game_pin):
             "seconds_remaining": ls.seconds_remaining(),
             "quiz_started_at": ls.quiz_started_at.isoformat() if ls.quiz_started_at else None,
             "music_track": ls.get_bg_music_track() if ls.status == LiveSession.Status.ACTIVE else None,
+            "shuffle_questions": ls.shuffle_questions,
+            "shuffle_options": ls.shuffle_options,
             "question_count": total,
             "is_quiz_open": ls.is_quiz_open(),
             "questions": questions_data,
@@ -455,7 +457,9 @@ def host_start_quiz(request, game_pin):
             ls.total_time_limit = int(custom_limit)
         elif not ls.total_time_limit:
             ls.total_time_limit = getattr(ls.quiz, "time_limit", 300) or 300
-        ls.save(update_fields=["status", "quiz_started_at", "current_question_index", "total_time_limit", "bg_music_track"])
+        ls.shuffle_questions = bool(request.data.get("shuffle_questions", False))
+        ls.shuffle_options = bool(request.data.get("shuffle_options", False))
+        ls.save(update_fields=["status", "quiz_started_at", "current_question_index", "total_time_limit", "bg_music_track", "shuffle_questions", "shuffle_options"])
         publish_quiz_start(ls)
         publish_lobby_state(ls)
 
@@ -465,6 +469,8 @@ def host_start_quiz(request, game_pin):
         "total_time_limit": ls.total_time_limit,
         "seconds_remaining": ls.seconds_remaining(),
         "music_track": ls.get_bg_music_track(),
+        "shuffle_questions": ls.shuffle_questions,
+        "shuffle_options": ls.shuffle_options,
     })
 
 
